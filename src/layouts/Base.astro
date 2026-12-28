@@ -1,4 +1,5 @@
 ---
+import PostHog from "../components/posthog.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import "../styles/pages.css";
@@ -45,6 +46,7 @@ const image = new URL("/og.png", Astro.site ?? Astro.url).href;
     <link rel="stylesheet" href="/assets/css/site.css" />
     <link rel="stylesheet" href="/assets/css/waitlist.css" />
     <script is:inline src="/assets/site.js" defer></script>
+    <PostHog />
   </head>
   <body class="outfit_cbfa4884-module__hWmOPq__variable geist_mono_8d43a2aa-module__8Li5zG__variable font-sans antialiased">
     <div class="min-h-screen overflow-x-clip bg-jl-bg text-jl-text">

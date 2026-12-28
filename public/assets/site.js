@@ -48,6 +48,9 @@ addEventListener('scroll', update, { passive: true });
 addEventListener('resize', update);
 update();
 
+// Structured logs to PostHog Logs. Only these purpose-written lines are exported; no-op until posthog-js has loaded.
+const log = (level, body, attributes) => { try { window.posthog?.logger?.[level]?.(body, attributes); } catch {} };
+
 // Waitlist forms. Both show the confirmation once either one succeeds.
 const forms = [...document.querySelectorAll('[data-waitlist]')];
 for (const form of forms) {
@@ -59,6 +62,8 @@ for (const form of forms) {
     try {
       const response = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
       if (!response.ok) throw response.status;
+      window.posthog?.capture('waitlist_joined', { source: form.querySelector('[name=source]')?.value });
+      log('info', 'waitlist signup succeeded', { source: form.querySelector('[name=source]')?.value });
       for (const other of forms) {
         other.dataset.done = '';
         const message = other.querySelector('.wl-status');
@@ -66,6 +71,8 @@ for (const form of forms) {
         message.textContent = 'You’re on the list. Good human! 🐾';
       }
     } catch (error) {
+      window.posthog?.capture('waitlist_submit_failed', { source: form.querySelector('[name=source]')?.value, status: typeof error === 'number' ? error : 'network' });
+      log('error', 'waitlist signup failed', { source: form.querySelector('[name=source]')?.value, status: typeof error === 'number' ? error : 'network' });
       status.dataset.state = 'error';
       status.textContent = error === 400 ? 'That email doesn’t look right. Check it and try again.' : 'That didn’t go through. Please try again in a minute.';
     } finally {
@@ -75,7 +82,18 @@ for (const form of forms) {
 }
 for (const link of document.querySelectorAll('a[href="#waitlist"]'))
   link.addEventListener('click', event => {
+    window.posthog?.capture('waitlist_cta_clicked', { cta_label: link.getAttribute('aria-label') || link.textContent.replace(/\s+/g, ' ').trim() });
     event.preventDefault();
     document.querySelector('#waitlist').scrollIntoView({ block: 'center' });
     document.querySelector('#email-footer').focus({ preventScroll: true });
+  });
+
+// Contact, feedback and skill-suggestion mailto links.
+for (const link of document.querySelectorAll('a[href^="mailto:"]'))
+  link.addEventListener('click', () => {
+    const subject = new URL(link.href).searchParams.get('subject');
+    window.posthog?.capture('contact_link_clicked', {
+      link_type: subject === 'Feedback' ? 'feedback' : subject === 'Skill suggestion' ? 'skill_suggestion' : 'contact',
+      location: link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'page',
+    });
   });
