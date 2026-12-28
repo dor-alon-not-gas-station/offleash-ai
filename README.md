@@ -13,10 +13,20 @@ npm run preview  # serve the build
 
 ## Where things are
 
-- `src/site.ts` - all homepage copy, page title and description, optional button
+- `src/site.ts` - homepage and blog page copy, titles and descriptions, optional button
+- `src/content/blog/` - blog posts, one Markdown file each
 - `src/pages/` - one file per URL
 - `src/layouts/Base.astro` - document head and meta tags
 - `src/styles/global.css` - colors, fonts, shared styles
+
+## Add a blog post
+
+Copy `src/content/blog/example-post.md`. The new file's name becomes the
+address: `my-post.md` is served at `/blog/my-post/`. Fill in the `title`,
+`description` and `date` at the top.
+
+Posts with `draft: true` show up in `npm run dev` but are left out of the
+build. Delete that line to publish.
 
 ## Before launch
 

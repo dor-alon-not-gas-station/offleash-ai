@@ -1,0 +1,29 @@
+---
+interface Props {
+  date: Date;
+  draft: boolean;
+}
+
+const { date, draft } = Astro.props;
+// Dates in posts have no time, so they parse as midnight UTC.
+const label = date.toLocaleDateString("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+---
+
+<p>
+  <time datetime={date.toISOString().slice(0, 10)}>{label}</time>
+  {draft && <strong>Draft</strong>}
+</p>
+
+<style>
+  strong {
+    margin-left: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.4rem;
+    background: var(--ink);
+    color: var(--ball);
+    font-size: 0.875em;
+  }
+</style>
