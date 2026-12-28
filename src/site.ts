@@ -1,25 +1,13 @@
-/** All site copy lives here, so wording can change without touching markup. */
-interface Site {
-  name: string;
-  title: string;
-  description: string;
-  headline: string[];
-  intro: string;
-  /** Main button. Hidden until it has somewhere real to go. */
-  cta?: { label: string; href: string };
-  /** `empty` is shown on the blog page until there is a published post. */
-  blog: { title: string; description: string; empty: string };
-}
-
-export const site: Site = {
+/** Names, titles and descriptions. Homepage copy is in `pages/index.astro`. */
+export const site = {
   name: "OffLeash AI",
-  title: "OffLeash AI",
-  description: "OffLeash AI is on its way.",
-  headline: ["AI,", "off the", "leash."],
-  intro: "OffLeash AI is on its way. We’re just finding our shoes.",
+  title: "OffLeash AI – Your Pocket Dog Trainer",
+  description:
+    "Tell Scout what your dog is doing. Get a plan made for them, in short daily sessions that adapt as you go. Coming soon to iPhone and Android.",
   blog: {
     title: "Blog",
-    description: "News and notes from OffLeash AI.",
+    description: "Straight answers about AI, apps and training your dog.",
+    /** Shown until there is a published post. */
     empty: "No posts yet. We’re still sniffing around for a good one.",
   },
 };

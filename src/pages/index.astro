@@ -1,66 +1,2502 @@
 ---
-import Header from "../components/Header.astro";
-import Leash from "../components/Leash.astro";
 import Base from "../layouts/Base.astro";
-import { site } from "../site";
 ---
 
 <Base>
-  <div class="page">
-    <div class="art"><Leash /></div>
-    <Header />
-    <main>
-      <h1>{site.headline.map((line) => <span>{line} </span>)}</h1>
-      <p>{site.intro}</p>
-      {site.cta && <a class="button" href={site.cta.href}>{site.cta.label}</a>}
-    </main>
-  </div>
-</Base>
+  <main>
+    <section class="rounded-b-[40px] bg-jl-accent pt-20 lg:pt-24">
+      <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] grid items-center gap-10 pb-10 pt-8 lg:min-h-[760px] lg:grid-cols-2 lg:pb-6 lg:pt-0">
+        <div class="flex flex-col gap-7">
+          <h1 class="m-0 text-[60px] font-bold leading-[0.95] tracking-[-0.05em] sm:text-[80px] xl:text-[96px]">
+            Good dog.
+            <br />
+            <span class="mt-2.5 inline-block -rotate-2 rounded-[22px] bg-jl-onaccent px-[18px] pb-1.5 text-jl-accent">
+              On cue.
+            </span>
+          </h1>
+          <p class="m-0 max-w-[500px] text-lg leading-[1.45] text-jl-onaccent/70 sm:text-[21px]">
+            Tell Scout what your dog is doing. Get a plan made for them, five
+            minutes at a time.
+          </p>
+          <form
+            class="waitlist"
+            action="/api/waitlist"
+            method="post"
+            data-waitlist
+          >
+            <label class="wl-hidden" for="email-hero">
+              Email address
+            </label>
+            <div class="wl-row">
+              <input
+                id="email-hero"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@email.com"
+                maxlength="254"
+                required
+                aria-describedby="status-hero"
+              />
+              <button type="submit">Join the waitlist</button>
+            </div>
+            <input
+              class="wl-hidden"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <input type="hidden" name="source" value="hero" />
+            <p id="status-hero" class="wl-status" role="status">
+              Coming soon to iPhone and Android. We’ll email you when it’s
+              ready.
+            </p>
+          </form>
+          <div class="flex items-center gap-5 text-[15px] text-jl-onaccent/70">
+            <span class="flex items-center gap-1.5">
+              <span class="font-mono font-semibold text-jl-text">5 min</span>
+              <span>a day</span>
+            </span>
+            <span class="h-1 w-1 rounded-sm bg-jl-onaccent/40"></span>
+            <span>
+              <span class="font-mono font-semibold text-jl-text">0</span>{" "}
+              shouting
+            </span>
+          </div>
+        </div>
+        <div class="relative h-[410px] sm:h-[600px] lg:h-[504px] xl:h-[620px] min-[1400px]:h-[720px]">
+          <div class="absolute left-1/2 top-0 h-[720px] w-[580px] origin-top -translate-x-1/2 scale-[0.56] sm:scale-[0.83] lg:left-auto lg:right-0 lg:origin-top-right lg:translate-x-0 lg:scale-[0.7] xl:scale-[0.86] min-[1400px]:scale-100">
+            <div
+              aria-hidden="true"
+              class="jl-glow-white absolute left-1/2 top-1/2 -ml-[260px] -mt-[260px] h-[520px] w-[520px] rounded-full"
+            ></div>
+            <div class="absolute left-[30px] top-[60px] -rotate-6">
+              <div
+                class="jl-phone-shadow shrink-0 box-border bg-jl-frame p-2"
+                style="width:297px;height:624px;border-radius:46px"
+              >
+                <div
+                  class="relative h-full w-full overflow-hidden"
+                  style="border-radius:38px"
+                >
+                  <img
+                    alt="OffLeash AI home screen with this week’s sessions and Milo’s training plans"
+                    width="780"
+                    height="1688"
+                    decoding="async"
+                    class="block h-full w-full object-cover object-top"
+                    style="color:transparent"
+                    sizes="281px"
+                    srcset="/images/screens/home-320.webp 32w, /images/screens/home-320.webp 48w, /images/screens/home-320.webp 64w, /images/screens/home-320.webp 96w, /images/screens/home-320.webp 128w, /images/screens/home-320.webp 256w, /images/screens/home-480.webp 384w, /images/screens/home-640.webp 640w, /images/screens/home.webp 750w, /images/screens/home.webp 828w, /images/screens/home.webp 1080w, /images/screens/home.webp 1200w, /images/screens/home.webp 1920w, /images/screens/home.webp 2048w, /images/screens/home.webp 3840w"
+                    src="/images/screens/home.webp"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="absolute right-5 top-5">
+              <div
+                class="jl-phone-shadow shrink-0 box-border bg-jl-frame p-2"
+                style="width:320px;height:674px;border-radius:46px"
+              >
+                <div
+                  class="relative h-full w-full overflow-hidden"
+                  style="border-radius:38px"
+                >
+                  <img
+                    alt="OffLeash AI recall session showing last and best distance for each rep"
+                    width="780"
+                    height="1688"
+                    decoding="async"
+                    class="block h-full w-full object-cover object-top"
+                    style="color:transparent"
+                    sizes="304px"
+                    srcset="/images/screens/session-320.webp 32w, /images/screens/session-320.webp 48w, /images/screens/session-320.webp 64w, /images/screens/session-320.webp 96w, /images/screens/session-320.webp 128w, /images/screens/session-320.webp 256w, /images/screens/session-480.webp 384w, /images/screens/session-640.webp 640w, /images/screens/session.webp 750w, /images/screens/session.webp 828w, /images/screens/session.webp 1080w, /images/screens/session.webp 1200w, /images/screens/session.webp 1920w, /images/screens/session.webp 2048w, /images/screens/session.webp 3840w"
+                    src="/images/screens/session.webp"
+                  />
+                </div>
+              </div>
+            </div>
+            <img
+              alt="Scout the dog waving"
+              width="270"
+              height="270"
+              decoding="async"
+              class="absolute -left-[70px] bottom-2.5 z-[3] h-[270px] w-[270px] object-contain max-sm:-left-[10px]"
+              style="color:transparent"
+              srcset="/images/scout/scout-idle-480.webp 1x, /images/scout/scout-idle-640.webp 2x"
+              src="/images/scout/scout-idle-640.webp"
+            />
+            <div class="absolute -left-[60px] bottom-[286px] z-[4] max-sm:left-0 flex w-60 flex-col gap-[3px] rounded-[22px] bg-jl-s1 px-4 py-3.5 shadow-[0_12px_30px_rgba(17,17,19,0.12)]">
+              <span class="text-lg font-bold tracking-[-0.01em]">
+                Hey, I’m Scout 👋
+              </span>
+              <span class="text-sm leading-[1.4] text-jl-muted">
+                I speak dog, so you don’t have to.
+              </span>
+              <span
+                aria-hidden="true"
+                class="absolute -bottom-[7px] left-24 h-4 w-4 rotate-45 rounded-[3px] bg-jl-s1"
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<style>
-  .page {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3rem;
-    min-height: 100svh;
-    padding: clamp(1.25rem, 3.5vw, 3rem);
-    overflow: hidden;
-  }
-  .art {
-    position: absolute;
-    top: 0;
-    right: 2vw;
-    height: 100%;
-    aspect-ratio: 700 / 860;
-  }
-  .art :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  main {
-    position: relative;
-  }
-  h1 {
-    font-size: clamp(3.75rem, min(12.5vw, 21vh), 13rem);
-  }
-  h1 span {
-    display: block;
-  }
-  p {
-    max-width: 30ch;
-    margin-top: 1.75rem;
-    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
-  }
-  .button {
-    margin-top: 1.75rem;
-  }
-  @media (max-width: 700px), (max-aspect-ratio: 1) {
-    .art {
-      right: -12vw;
-      height: 58%;
-    }
-  }
-</style>
+    <section
+      aria-label="What you can train, and problems owners know"
+      class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] flex flex-col gap-6 pt-16 lg:pt-20"
+    >
+      <span class="text-sm font-semibold tracking-[0.1em] text-jl-muted">
+        TRAIN FOR REAL LIFE
+      </span>
+      <ul class="m-0 grid list-none grid-cols-2 gap-y-8 p-0 md:grid-cols-4 md:divide-x md:divide-jl-line">
+        <li class="flex md:px-8 md:first:pl-0">
+          <a
+            href="#features"
+            class="flex flex-col gap-2 opacity-70 grayscale transition-[filter,opacity] hover:opacity-100 hover:grayscale-0"
+          >
+            <span class="flex h-9 items-center gap-2 text-[19px] font-bold leading-none text-jl-text">
+              <svg
+                aria-hidden="true"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <g fill="#111113">
+                  <circle cx="12" cy="12" r="12" />
+                  <path
+                    d="M7 9.500h6.500a3.500 3.500 0 1 1-3.500 3.500V9.500M7 9.500v3"
+                    fill="none"
+                    stroke="#F4F4F2"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </g>
+              </svg>
+              Recall
+            </span>
+            <span class="text-[13px] text-jl-muted">Coming when called</span>
+          </a>
+        </li>
+        <li class="flex md:px-8 md:first:pl-0">
+          <a
+            href="#features"
+            class="flex flex-col gap-2 opacity-70 grayscale transition-[filter,opacity] hover:opacity-100 hover:grayscale-0"
+          >
+            <span class="flex h-9 items-center gap-2 text-[19px] font-bold leading-none text-jl-text">
+              <svg
+                aria-hidden="true"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="12" fill="#111113" />
+                <path
+                  d="M6 7c8-2 2 9 11 8"
+                  fill="none"
+                  stroke="#F4F4F2"
+                  stroke-width="2.200"
+                  stroke-linecap="round"
+                />
+                <circle cx="17.500" cy="15" r="2" fill="#F4F4F2" />
+              </svg>
+              Loose leash
+            </span>
+            <span class="text-[13px] text-jl-muted">
+              Walks without the pulling
+            </span>
+          </a>
+        </li>
+        <li class="flex md:px-8 md:first:pl-0">
+          <div class="flex flex-col gap-2 opacity-70 grayscale transition-[filter,opacity] hover:opacity-100 hover:grayscale-0">
+            <span class="flex h-9 items-center gap-2 text-[19px] font-bold leading-none text-jl-text">
+              <svg
+                aria-hidden="true"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <g fill="#111113">
+                  <rect width="24" height="24" rx="5" />
+                  <g
+                    transform="translate(4.300 3.800) scale(.640)"
+                    fill="#F4F4F2"
+                  >
+                    <ellipse cx="5.500" cy="11" rx="2.400" ry="3" />
+                    <ellipse cx="9.700" cy="6" rx="2.400" ry="3.200" />
+                    <ellipse cx="14.700" cy="6" rx="2.400" ry="3.200" />
+                    <ellipse cx="18.900" cy="11" rx="2.400" ry="3" />
+                    <path d="M12.200 11.500c-3.200 0-6 3.500-6 6 0 3.200 3.400 2.700 6 2.700s6 .5 6-2.700c0-2.500-2.800-6-6-6z" />
+                  </g>
+                </g>
+              </svg>
+              Greetings
+            </span>
+            <span class="text-[13px] text-jl-muted">
+              Four paws on the floor
+            </span>
+          </div>
+        </li>
+        <li class="flex md:px-8 md:first:pl-0">
+          <div class="flex flex-col gap-2 opacity-70 grayscale transition-[filter,opacity] hover:opacity-100 hover:grayscale-0">
+            <span class="flex h-9 items-center gap-2 text-[19px] font-bold leading-none text-jl-text">
+              <svg
+                aria-hidden="true"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+              >
+                <g fill="#111113">
+                  <rect width="24" height="24" rx="5" />
+                  <path
+                    d="M7.500 9.500h9a2 2 0 1 1 1.300 2.500 2 2 0 1 1-1.300 2.500h-9A2 2 0 1 1 6.200 12a2 2 0 1 1 1.300-2.500z"
+                    fill="#F4F4F2"
+                  />
+                </g>
+              </svg>
+              Puppy basics
+            </span>
+            <span class="text-[13px] text-jl-muted">Sit, stay, settle</span>
+          </div>
+        </li>
+      </ul>
+      <h2 class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px] mt-14">
+        Sound familiar?
+      </h2>
+      <div class="mt-4 grid w-full items-stretch gap-5 md:grid-cols-3">
+        <figure class="m-0 box-border flex flex-col gap-5 rounded-[28px] p-8 md:min-h-[240px] bg-jl-s1 text-jl-text">
+          <span
+            aria-hidden="true"
+            class="h-6 text-[56px] font-bold leading-[0.6] text-jl-ink"
+          >
+            “
+          </span>
+          <blockquote class="m-0 flex-1 leading-[1.4] tracking-[-0.01em] text-[19px] font-medium">
+            He comes every single time at home. Then we get to the park and it’s
+            like he’s never heard his own name.
+          </blockquote>
+          <figcaption class="text-sm text-jl-muted">
+            The recall problem
+          </figcaption>
+        </figure>
+        <figure class="m-0 box-border flex flex-col gap-5 rounded-[28px] p-8 md:min-h-[240px] bg-jl-accent text-jl-onaccent">
+          <span
+            aria-hidden="true"
+            class="h-6 text-[56px] font-bold leading-[0.6] text-jl-onaccent"
+          >
+            “
+          </span>
+          <blockquote class="m-0 flex-1 leading-[1.4] tracking-[-0.01em] text-2xl font-semibold">
+            We don’t go on walks. We go on pulls.
+          </blockquote>
+          <figcaption class="text-sm text-[rgba(11,11,12,0.65)]">
+            The leash problem
+          </figcaption>
+        </figure>
+        <figure class="m-0 box-border flex flex-col gap-5 rounded-[28px] p-8 md:min-h-[240px] bg-jl-s1 text-jl-text">
+          <span
+            aria-hidden="true"
+            class="h-6 text-[56px] font-bold leading-[0.6] text-jl-ink"
+          >
+            “
+          </span>
+          <blockquote class="m-0 flex-1 leading-[1.4] tracking-[-0.01em] text-[19px] font-medium">
+            The doorbell rings and we lose her for ten minutes. Guests get the
+            full launch.
+          </blockquote>
+          <figcaption class="text-sm text-jl-muted">
+            The visitor problem
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      id="why"
+      class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] flex scroll-mt-28 flex-col gap-12 pt-24 lg:pt-[110px]"
+    >
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-10">
+        <h2 class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px] max-w-[640px]">
+          Other advice is for any dog. This is for yours.
+        </h2>
+        <p class="m-0 max-w-[440px] text-lg leading-normal text-jl-muted">
+          OffLeash AI is a dog trainer in your pocket. Tell it your dog’s age,
+          breed and bad habits, and it builds a plan, runs each session with you
+          and changes course when something isn’t working. Always with rewards,
+          never with fear.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-[22px] rounded-[28px] bg-jl-s1 p-7 sm:p-9 md:min-h-[400px]">
+          <span class="text-[15px] font-semibold text-jl-muted">
+            The usual way
+          </span>
+          <ul class="m-0 flex list-none flex-col gap-[18px] p-0">
+            <li class="flex items-center gap-3 text-[17px] text-jl-muted">
+              <span aria-hidden="true" class="flex text-jl-faint">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M6 6l12 12M18 6 6 18"></path>
+                </svg>
+              </span>
+              Ten videos, ten different answers
+            </li>
+            <li class="flex items-center gap-3 text-[17px] text-jl-muted">
+              <span aria-hidden="true" class="flex text-jl-faint">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M6 6l12 12M18 6 6 18"></path>
+                </svg>
+              </span>
+              One plan for every breed and age
+            </li>
+            <li class="flex items-center gap-3 text-[17px] text-jl-muted">
+              <span aria-hidden="true" class="flex text-jl-faint">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M6 6l12 12M18 6 6 18"></path>
+                </svg>
+              </span>
+              A class on Tuesday, a problem on Friday
+            </li>
+            <li class="flex items-center gap-3 text-[17px] text-jl-muted">
+              <span aria-hidden="true" class="flex text-jl-faint">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M6 6l12 12M18 6 6 18"></path>
+                </svg>
+              </span>
+              Notes you lose by the next walk
+            </li>
+            <li class="flex items-center gap-3 text-[17px] text-jl-muted">
+              <span aria-hidden="true" class="flex text-jl-faint">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                >
+                  <path d="M6 6l12 12M18 6 6 18"></path>
+                </svg>
+              </span>
+              “Just be the alpha”
+            </li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-[22px] rounded-[28px] bg-jl-soft p-7 sm:p-9 md:min-h-[400px]">
+          <div class="flex items-center gap-2.5">
+            <img
+              alt="OffLeash AI app icon"
+              loading="lazy"
+              width="26"
+              height="26"
+              decoding="async"
+              class="block shrink-0"
+              style="color:transparent;border-radius:6px"
+              srcset="/images/scout/icon-96.webp 1x, /images/scout/icon-96.webp 2x"
+              src="/images/scout/icon-96.webp"
+            />
+            <span class="text-[15px] font-semibold">OffLeash AI</span>
+          </div>
+          <ul class="m-0 flex list-none flex-col gap-4 p-0">
+            <li class="flex items-center gap-3 text-[17px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent"
+                style="width:24px;height:24px"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              A plan for your dog’s age, breed and habits
+            </li>
+            <li class="flex items-center gap-3 text-[17px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent"
+                style="width:24px;height:24px"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              Last and best on every rep
+            </li>
+            <li class="flex items-center gap-3 text-[17px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent"
+                style="width:24px;height:24px"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              Distance, duration and distractions
+            </li>
+            <li class="flex items-center gap-3 text-[17px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent"
+                style="width:24px;height:24px"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              A plan that adapts after each session
+            </li>
+            <li class="flex items-center gap-3 text-[17px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent"
+                style="width:24px;height:24px"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              Answers in the moment, day or night
+            </li>
+            <li class="flex items-center gap-3 text-[17px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent"
+                style="width:24px;height:24px"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              Reward-based training only
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="features"
+      class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] flex scroll-mt-28 flex-col gap-12 pt-24 lg:pt-[110px]"
+    >
+      <div class="flex flex-col items-center gap-3.5 text-center">
+        <span class="text-sm font-semibold tracking-[0.1em] text-jl-ink">
+          FEATURES
+        </span>
+        <h2 class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]">
+          Built for the 5 minutes
+          <br class="hidden sm:block" /> before dinner.
+        </h2>
+      </div>
+    </section>
+
+    <section
+      data-story
+      aria-label="Features"
+      class="relative mt-12"
+      style="height:calc(640svh + 100svh)"
+    >
+      <div
+        class="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden transition-colors duration-700 ease-out motion-reduce:transition-none"
+        style="background:#D4FF3A;color:#0B0B0C"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute left-1/2 top-1/2 h-[min(720px,90svh)] w-[min(720px,90svh)] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[background] duration-700 motion-reduce:transition-none"
+          style="background:radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(0,0,0,0) 65%)"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col gap-2 xl:right-8 xl:flex"
+        >
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:28px;background:#0B0B0C;opacity:0.9"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+          <span
+            data-dot
+            class="block w-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
+            style="height:8px;background:#0B0B0C;opacity:0.25"
+          ></span>
+        </div>
+        <div class="relative mx-auto grid h-full w-full max-w-[1440px] grid-rows-[auto_1fr] items-center px-4 pb-6 pt-20 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:grid-rows-1 md:gap-10 md:py-0 lg:px-12 xl:px-20 min-[1400px]:px-[120px]">
+          <div
+            data-copy
+            aria-hidden="false"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-1 translate-y-0 opacity-100"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#3A5400"
+            >
+              01 · TODAY’S SESSION
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Know what to train next.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:rgba(11,11,12,0.68)"
+            >
+              Every session tells you the skill, the distance and the reps. Last
+              time and best time sit right beside each one.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-3 md:justify-self-end pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#D4FF3A"
+            >
+              02 · ASK SCOUT
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Say it however. Scout gets it.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:#A1A1AA"
+            >
+              Describe the problem in your own words. Scout asks what a trainer
+              would ask, then turns the answers into a plan.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-1 pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#4A6B00"
+            >
+              03 · CALENDAR
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Good habits, in color.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:#4B5243"
+            >
+              A training calendar with every session colored by skill. Skipped
+              recall all week? You’ll see it.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-3 md:justify-self-end pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#D4FF3A"
+            >
+              04 · LOCK SCREEN
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Phone stays locked. Eyes stay on your dog.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:#B9C29E"
+            >
+              Log a good rep right from the lock screen. No unlocking with a
+              leash in one hand and treats in the other.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-1 pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#3A5400"
+            >
+              05 · HOW IT WENT
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Ruff, Good or Nailed it.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:rgba(11,11,12,0.68)"
+            >
+              Rate each session in one tap. Ruff day? Scout makes the next one
+              easier. Nailed it? Time for a squirrel.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-3 md:justify-self-end pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#D4FF3A"
+            >
+              06 · COUNTERS
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              For the good sits between sessions.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:#A1A1AA"
+            >
+              Count sits, check-ins or quiet doorbells. Tap +1 whenever and see
+              today, this week and all time.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-1 pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#4A6B00"
+            >
+              07 · TIMED STAYS
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Stays deserve a big clock.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:#4B5243"
+            >
+              A full-screen timer you can read from across the yard. Pause, add
+              ten seconds, treat.
+            </p>
+          </div>
+          <div
+            data-copy
+            aria-hidden="true"
+            class="col-start-1 row-start-1 flex max-w-[460px] flex-col gap-3 text-center transition-all duration-500 ease-out motion-reduce:transition-none max-md:mx-auto md:row-start-1 md:text-left md:col-start-3 md:justify-self-end pointer-events-none translate-y-6 opacity-0"
+          >
+            <span
+              class="text-sm font-semibold tracking-[0.1em]"
+              style="color:#D4FF3A"
+            >
+              08 · MILESTONES
+            </span>
+            <h3 class="m-0 text-[34px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[60px]">
+              Wins announce themselves.
+            </h3>
+            <p
+              class="m-0 text-base leading-normal sm:text-lg"
+              style="color:#B9C29E"
+            >
+              Beat your best recall and Scout tells you on the spot. Your dog
+              gets the treat, you get the credit.
+            </p>
+          </div>
+          <div class="relative row-start-2 mx-auto self-center md:col-start-2 md:row-start-1">
+            <div
+              class="relative box-border h-[min(460px,50svh)] rounded-[44px] bg-[#111113] p-2 shadow-[0_40px_90px_rgba(0,0,0,0.35)] ring-1 ring-white/10 md:h-[min(640px,72svh)]"
+              style="aspect-ratio:306 / 646"
+            >
+              <div class="relative h-full w-full overflow-hidden rounded-[36px] bg-black">
+                <img
+                  data-screen
+                  alt="OffLeash AI session screen with last and best distance next to each rep"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-100 opacity-100"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/session-320.webp 32w, /images/screens/session-320.webp 48w, /images/screens/session-320.webp 64w, /images/screens/session-320.webp 96w, /images/screens/session-320.webp 128w, /images/screens/session-320.webp 256w, /images/screens/session-480.webp 384w, /images/screens/session-640.webp 640w, /images/screens/session.webp 750w, /images/screens/session.webp 828w, /images/screens/session.webp 1080w, /images/screens/session.webp 1200w, /images/screens/session.webp 1920w, /images/screens/session.webp 2048w, /images/screens/session.webp 3840w"
+                  src="/images/screens/session.webp"
+                />
+                <img
+                  data-screen
+                  alt="Chat where Scout turns a leash-pulling problem into a three-step plan"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/ask-320.webp 32w, /images/screens/ask-320.webp 48w, /images/screens/ask-320.webp 64w, /images/screens/ask-320.webp 96w, /images/screens/ask-320.webp 128w, /images/screens/ask-320.webp 256w, /images/screens/ask-480.webp 384w, /images/screens/ask-640.webp 640w, /images/screens/ask.webp 750w, /images/screens/ask.webp 828w, /images/screens/ask.webp 1080w, /images/screens/ask.webp 1200w, /images/screens/ask.webp 1920w, /images/screens/ask.webp 2048w, /images/screens/ask.webp 3840w"
+                  src="/images/screens/ask.webp"
+                />
+                <img
+                  data-screen
+                  alt="OffLeash AI training calendar with each day colored by skill"
+                  loading="lazy"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/calendar-320.webp 32w, /images/screens/calendar-320.webp 48w, /images/screens/calendar-320.webp 64w, /images/screens/calendar-320.webp 96w, /images/screens/calendar-320.webp 128w, /images/screens/calendar-320.webp 256w, /images/screens/calendar-480.webp 384w, /images/screens/calendar-640.webp 640w, /images/screens/calendar.webp 750w, /images/screens/calendar.webp 828w, /images/screens/calendar.webp 1080w, /images/screens/calendar.webp 1200w, /images/screens/calendar.webp 1920w, /images/screens/calendar.webp 2048w, /images/screens/calendar.webp 3840w"
+                  src="/images/screens/calendar.webp"
+                />
+                <img
+                  data-screen
+                  alt="OffLeash AI rep and break controls on the lock screen"
+                  loading="lazy"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/lockscreen-320.webp 32w, /images/screens/lockscreen-320.webp 48w, /images/screens/lockscreen-320.webp 64w, /images/screens/lockscreen-320.webp 96w, /images/screens/lockscreen-320.webp 128w, /images/screens/lockscreen-320.webp 256w, /images/screens/lockscreen-480.webp 384w, /images/screens/lockscreen-640.webp 640w, /images/screens/lockscreen.webp 750w, /images/screens/lockscreen.webp 828w, /images/screens/lockscreen.webp 1080w, /images/screens/lockscreen.webp 1200w, /images/screens/lockscreen.webp 1920w, /images/screens/lockscreen.webp 2048w, /images/screens/lockscreen.webp 3840w"
+                  src="/images/screens/lockscreen.webp"
+                />
+                <img
+                  data-screen
+                  alt="OffLeash AI session summary asking how it went: Ruff, Good or Nailed it"
+                  loading="lazy"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/summary-320.webp 32w, /images/screens/summary-320.webp 48w, /images/screens/summary-320.webp 64w, /images/screens/summary-320.webp 96w, /images/screens/summary-320.webp 128w, /images/screens/summary-320.webp 256w, /images/screens/summary-480.webp 384w, /images/screens/summary-640.webp 640w, /images/screens/summary.webp 750w, /images/screens/summary.webp 828w, /images/screens/summary.webp 1080w, /images/screens/summary.webp 1200w, /images/screens/summary.webp 1920w, /images/screens/summary.webp 2048w, /images/screens/summary.webp 3840w"
+                  src="/images/screens/summary.webp"
+                />
+                <img
+                  data-screen
+                  alt="OffLeash AI good-sits counter showing today, this week and all-time totals"
+                  loading="lazy"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/counter-320.webp 32w, /images/screens/counter-320.webp 48w, /images/screens/counter-320.webp 64w, /images/screens/counter-320.webp 96w, /images/screens/counter-320.webp 128w, /images/screens/counter-320.webp 256w, /images/screens/counter-480.webp 384w, /images/screens/counter-640.webp 640w, /images/screens/counter.webp 750w, /images/screens/counter.webp 828w, /images/screens/counter.webp 1080w, /images/screens/counter.webp 1200w, /images/screens/counter.webp 1920w, /images/screens/counter.webp 2048w, /images/screens/counter.webp 3840w"
+                  src="/images/screens/counter.webp"
+                />
+                <img
+                  data-screen
+                  alt="OffLeash AI full-screen timer for a down stay"
+                  loading="lazy"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/stay-timer-320.webp 32w, /images/screens/stay-timer-320.webp 48w, /images/screens/stay-timer-320.webp 64w, /images/screens/stay-timer-320.webp 96w, /images/screens/stay-timer-320.webp 128w, /images/screens/stay-timer-320.webp 256w, /images/screens/stay-timer-480.webp 384w, /images/screens/stay-timer-640.webp 640w, /images/screens/stay-timer.webp 750w, /images/screens/stay-timer.webp 828w, /images/screens/stay-timer.webp 1080w, /images/screens/stay-timer.webp 1200w, /images/screens/stay-timer.webp 1920w, /images/screens/stay-timer.webp 2048w, /images/screens/stay-timer.webp 3840w"
+                  src="/images/screens/stay-timer.webp"
+                />
+                <img
+                  data-screen
+                  alt="OffLeash AI new best message during a recall session"
+                  loading="lazy"
+                  width="780"
+                  height="1688"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none scale-[1.03] opacity-0"
+                  style="color:transparent"
+                  sizes="300px"
+                  srcset="/images/screens/new-best-320.webp 32w, /images/screens/new-best-320.webp 48w, /images/screens/new-best-320.webp 64w, /images/screens/new-best-320.webp 96w, /images/screens/new-best-320.webp 128w, /images/screens/new-best-320.webp 256w, /images/screens/new-best-480.webp 384w, /images/screens/new-best-640.webp 640w, /images/screens/new-best.webp 750w, /images/screens/new-best.webp 828w, /images/screens/new-best.webp 1080w, /images/screens/new-best.webp 1200w, /images/screens/new-best.webp 1920w, /images/screens/new-best.webp 2048w, /images/screens/new-best.webp 3840w"
+                  src="/images/screens/new-best.webp"
+                />
+              </div>
+            </div>
+            <span
+              data-sticker="0"
+              aria-hidden="true"
+              style="top:22%;left:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] translate-y-0 scale-100 opacity-100 delay-150"
+            >
+              Last · 5 m
+            </span>
+            <span
+              data-sticker="0"
+              aria-hidden="true"
+              style="top:38%;left:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#111113] text-[#F4F4F5] shadow-[0_12px_30px_rgba(0,0,0,0.25)] translate-y-0 scale-100 opacity-100 delay-150"
+            >
+              Best · 10 m
+            </span>
+            <span
+              data-sticker="1"
+              aria-hidden="true"
+              style="top:16%;right:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#D4FF3A] text-[#0B0B0C] ring-2 ring-[#0B0B0C] shadow-[0_12px_30px_rgba(0,0,0,0.18)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              “pulls like crazy” ✓
+            </span>
+            <span
+              data-sticker="1"
+              aria-hidden="true"
+              style="top:30%;right:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              “arm hurts” ✓
+            </span>
+            <span
+              data-sticker="1"
+              aria-hidden="true"
+              style="top:48%;right:calc(100% - 28px + 16px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              “sees other dogs” ✓
+            </span>
+            <span
+              data-sticker="2"
+              aria-hidden="true"
+              style="top:20%;left:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              ● Leash
+            </span>
+            <span
+              data-sticker="2"
+              aria-hidden="true"
+              style="top:28%;left:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              ● Recall
+            </span>
+            <span
+              data-sticker="2"
+              aria-hidden="true"
+              style="top:52%;left:calc(100% - 28px + 16px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#111113] text-[#F4F4F5] shadow-[0_12px_30px_rgba(0,0,0,0.25)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              9 sessions this month
+            </span>
+            <span
+              data-sticker="3"
+              aria-hidden="true"
+              style="top:24%;right:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#D4FF3A] text-[#0B0B0C] ring-2 ring-[#0B0B0C] shadow-[0_12px_30px_rgba(0,0,0,0.18)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              Break 0:19
+            </span>
+            <span
+              data-sticker="3"
+              aria-hidden="true"
+              style="top:42%;right:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              Good rep ✓
+            </span>
+            <span
+              data-sticker="4"
+              aria-hidden="true"
+              style="top:18%;left:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              😬 Ruff
+            </span>
+            <span
+              data-sticker="4"
+              aria-hidden="true"
+              style="top:26%;left:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#111113] text-[#F4F4F5] shadow-[0_12px_30px_rgba(0,0,0,0.25)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              👍 Good
+            </span>
+            <span
+              data-sticker="4"
+              aria-hidden="true"
+              style="top:46%;left:calc(100% - 28px + 16px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              🔥 Nailed it
+            </span>
+            <span
+              data-sticker="5"
+              aria-hidden="true"
+              style="top:22%;right:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#D4FF3A] text-[#0B0B0C] ring-2 ring-[#0B0B0C] shadow-[0_12px_30px_rgba(0,0,0,0.18)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              +1
+            </span>
+            <span
+              data-sticker="5"
+              aria-hidden="true"
+              style="top:36%;right:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              157 all time
+            </span>
+            <span
+              data-sticker="6"
+              aria-hidden="true"
+              style="top:26%;left:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#111113] text-[#F4F4F5] shadow-[0_12px_30px_rgba(0,0,0,0.25)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              0:20 left
+            </span>
+            <span
+              data-sticker="6"
+              aria-hidden="true"
+              style="top:40%;left:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#D4FF3A] text-[#0B0B0C] ring-2 ring-[#0B0B0C] shadow-[0_12px_30px_rgba(0,0,0,0.18)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              +10s
+            </span>
+            <span
+              data-sticker="7"
+              aria-hidden="true"
+              style="top:18%;right:calc(100% - 28px + 0px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-[#D4FF3A] text-[#0B0B0C] ring-2 ring-[#0B0B0C] shadow-[0_12px_30px_rgba(0,0,0,0.18)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              🏆 New best
+            </span>
+            <span
+              data-sticker="7"
+              aria-hidden="true"
+              style="top:34%;right:calc(100% - 28px + 44px)"
+              class="absolute z-10 hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-all duration-500 ease-out motion-reduce:transition-none sm:block bg-white text-[#111113] shadow-[0_12px_30px_rgba(0,0,0,0.14)] pointer-events-none translate-y-4 scale-90 opacity-0"
+            >
+              +5 m
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="more-heading"
+      class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] flex flex-col gap-12 pt-24 lg:pt-[110px]"
+    >
+      <div class="flex flex-col items-center gap-3.5 text-center">
+        <span class="text-sm font-semibold tracking-[0.1em] text-jl-ink">
+          MORE THAN OBEDIENCE
+        </span>
+        <h2
+          id="more-heading"
+          class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]"
+        >
+          Not just
+          <br class="hidden sm:block" /> sit and stay.
+        </h2>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-2">
+        <article
+          id="walks"
+          class="flex scroll-mt-28 flex-col gap-6 overflow-hidden rounded-[32px] bg-[#111113] p-6 text-[#F4F4F5] sm:p-8"
+        >
+          <div class="flex flex-col gap-3">
+            <span class="flex h-[30px] items-center self-start rounded-[15px] bg-jl-accent px-3 text-[13px] font-semibold tracking-[0.08em] text-jl-onaccent">
+              GUIDED WALKS
+            </span>
+            <h3 class="m-0 text-[30px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
+              Morning walk. Better manners.
+            </h3>
+            <p class="m-0 max-w-[460px] text-base leading-normal text-[#A1A1AA] sm:text-lg">
+              Walks get their own timer: a stretch of loose leash, then a sniff
+              break. Practice that feels like a walk.
+            </p>
+          </div>
+          <div class="mt-auto flex justify-center">
+            <div class="relative h-[640px] w-[600px] [zoom:0.48] sm:[zoom:0.72] md:[zoom:0.8] lg:[zoom:0.62] xl:[zoom:0.78] min-[1400px]:[zoom:0.84]">
+              <div
+                aria-hidden="true"
+                class="jl-glow absolute left-1/2 top-1/2 -ml-[260px] -mt-[260px] h-[520px] w-[520px] rounded-full opacity-60"
+              ></div>
+              <div class="absolute left-[300px] top-0 z-[1] rotate-[5deg]">
+                <div
+                  class="jl-phone-shadow shrink-0 box-border bg-jl-frame p-2"
+                  style="width:297px;height:624px;border-radius:46px"
+                >
+                  <div
+                    class="relative h-full w-full overflow-hidden"
+                    style="border-radius:38px"
+                  >
+                    <img
+                      alt="OffLeash AI walk summary with slack leash per stretch"
+                      loading="lazy"
+                      width="780"
+                      height="1688"
+                      decoding="async"
+                      class="block h-full w-full object-cover object-top"
+                      style="color:transparent"
+                      sizes="281px"
+                      srcset="/images/screens/walk-done-320.webp 32w, /images/screens/walk-done-320.webp 48w, /images/screens/walk-done-320.webp 64w, /images/screens/walk-done-320.webp 96w, /images/screens/walk-done-320.webp 128w, /images/screens/walk-done-320.webp 256w, /images/screens/walk-done-480.webp 384w, /images/screens/walk-done-640.webp 640w, /images/screens/walk-done.webp 750w, /images/screens/walk-done.webp 828w, /images/screens/walk-done.webp 1080w, /images/screens/walk-done.webp 1200w, /images/screens/walk-done.webp 1920w, /images/screens/walk-done.webp 2048w, /images/screens/walk-done.webp 3840w"
+                      src="/images/screens/walk-done.webp"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="absolute left-10 top-5 z-[2] -rotate-[5deg]">
+                <div
+                  class="jl-phone-shadow shrink-0 box-border bg-jl-frame p-2"
+                  style="width:297px;height:624px;border-radius:46px"
+                >
+                  <div
+                    class="relative h-full w-full overflow-hidden"
+                    style="border-radius:38px"
+                  >
+                    <img
+                      alt="OffLeash AI walk timer counting down a loose-leash stretch"
+                      loading="lazy"
+                      width="780"
+                      height="1688"
+                      decoding="async"
+                      class="block h-full w-full object-cover object-top"
+                      style="color:transparent"
+                      sizes="281px"
+                      srcset="/images/screens/walk-320.webp 32w, /images/screens/walk-320.webp 48w, /images/screens/walk-320.webp 64w, /images/screens/walk-320.webp 96w, /images/screens/walk-320.webp 128w, /images/screens/walk-320.webp 256w, /images/screens/walk-480.webp 384w, /images/screens/walk-640.webp 640w, /images/screens/walk.webp 750w, /images/screens/walk.webp 828w, /images/screens/walk.webp 1080w, /images/screens/walk.webp 1200w, /images/screens/walk.webp 1920w, /images/screens/walk.webp 2048w, /images/screens/walk.webp 3840w"
+                      src="/images/screens/walk.webp"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          id="share"
+          class="flex scroll-mt-28 flex-col gap-6 overflow-hidden rounded-[32px] bg-[#EEFFB8] p-6 sm:p-8"
+        >
+          <div class="flex flex-col gap-3">
+            <span class="text-sm font-semibold tracking-[0.1em] text-jl-ink">
+              SHARE
+            </span>
+            <h3 class="m-0 text-[30px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
+              Turn a good day into a story.
+            </h3>
+            <p class="m-0 max-w-[460px] text-base leading-normal text-[#4B5243] sm:text-lg">
+              Finish a session and get a story-ready image with your time, reps
+              and new bests, on your own photo if you like. Your dog was always
+              the famous one.
+            </p>
+          </div>
+          <div class="mt-auto flex justify-center">
+            <div class="[zoom:0.55] sm:[zoom:0.72] md:[zoom:0.78] lg:[zoom:0.6] xl:[zoom:0.72] min-[1400px]:[zoom:0.8]">
+              <div class="relative h-[660px] w-[520px]">
+                <div
+                  aria-hidden="true"
+                  class="absolute left-[250px] top-[70px] box-border flex h-[462px] w-[260px] rotate-6 flex-col gap-3.5 rounded-[30px] bg-[#161618] px-[22px] py-6 text-[#F4F4F5] shadow-[0_30px_70px_rgba(17,17,19,0.2)]"
+                >
+                  <span class="flex items-center justify-between">
+                    <span class="flex h-6 items-center rounded-lg bg-[#FF073A] px-[9px] text-[11px] font-bold tracking-[0.06em] text-white">
+                      RECALL
+                    </span>
+                    <span class="text-[11px] text-[#A1A1AA]">Mon, 12 Oct</span>
+                  </span>
+                  <span class="font-mono text-[50px] font-semibold leading-none tracking-[-0.05em]">
+                    6:12
+                  </span>
+                  <span class="grid grid-cols-3 gap-1.5 border-y border-[#2C2C30] py-2.5 font-mono text-[15px] font-semibold">
+                    <span>12</span>
+                    <span>24</span>
+                    <span class="text-jl-accent">1</span>
+                  </span>
+                  <img
+                    alt="Scout the dog looking proud"
+                    loading="lazy"
+                    width="130"
+                    height="130"
+                    decoding="async"
+                    class="mt-auto h-[130px] w-[130px] self-end object-contain"
+                    style="color:transparent"
+                    srcset="/images/scout/scout-good-320.webp 1x, /images/scout/scout-good-480.webp 2x"
+                    src="/images/scout/scout-good-480.webp"
+                  />
+                </div>
+                <div
+                  role="img"
+                  aria-label="A recall session shared as a story: Scout in a park at sunset with session stats"
+                  class="absolute left-0 top-0 box-border h-[650px] w-[340px] -rotate-3 overflow-hidden rounded-[38px] border-[7px] border-jl-frame bg-black shadow-[0_40px_90px_rgba(17,17,19,0.3)]"
+                >
+                  <div class="absolute inset-x-0 top-0 h-[572px] overflow-hidden rounded-b-[18px] bg-[#1E2026]">
+                    <img
+                      alt="Illustration of Scout in a park at sunset"
+                      loading="lazy"
+                      decoding="async"
+                      class="object-cover"
+                      style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+                      sizes="326px"
+                      srcset="/images/landing/story-320.webp 32w, /images/landing/story-320.webp 48w, /images/landing/story-320.webp 64w, /images/landing/story-320.webp 96w, /images/landing/story-320.webp 128w, /images/landing/story-320.webp 256w, /images/landing/story-480.webp 384w, /images/landing/story.webp 640w, /images/landing/story.webp 750w, /images/landing/story.webp 828w, /images/landing/story.webp 1080w, /images/landing/story.webp 1200w, /images/landing/story.webp 1920w, /images/landing/story.webp 2048w, /images/landing/story.webp 3840w"
+                      src="/images/landing/story.webp"
+                    />
+                    <div class="absolute inset-x-0 top-0 h-[260px] bg-[linear-gradient(0deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.7)_72%)]"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-[170px] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.72)_70%)]"></div>
+                    <div
+                      aria-hidden="true"
+                      class="absolute inset-x-2.5 top-2.5 grid grid-cols-3 gap-1"
+                    >
+                      <span class="block h-[2.5px] rounded-sm bg-white"></span>
+                      <span class="block h-[2.5px] rounded-sm bg-[linear-gradient(90deg,#fff_0_42%,rgba(255,255,255,0.35)_42%)]"></span>
+                      <span class="block h-[2.5px] rounded-sm bg-white/35"></span>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      class="absolute inset-x-3 top-[22px] flex items-center gap-2 text-white"
+                    >
+                      <span class="box-border h-[30px] w-[30px] shrink-0 rounded-full bg-[linear-gradient(45deg,#D4FF3A,#2EE6A6)] p-0.5">
+                        <svg
+                          viewBox="-6 -6 36 36"
+                          width="100%"
+                          height="100%"
+                          class="box-border block rounded-full border-2 border-black bg-[#2B3A67]"
+                        >
+                          <rect
+                            x="-6"
+                            y="-6"
+                            width="36"
+                            height="36"
+                            fill="#D4FF3A"
+                          />
+                          <g fill="#111113">
+                            <ellipse cx="5.500" cy="11" rx="2.400" ry="3" />
+                            <ellipse cx="9.700" cy="6" rx="2.400" ry="3.200" />
+                            <ellipse cx="14.700" cy="6" rx="2.400" ry="3.200" />
+                            <ellipse cx="18.900" cy="11" rx="2.400" ry="3" />
+                            <path d="M12.200 11.500c-3.200 0-6 3.500-6 6 0 3.200 3.400 2.700 6 2.700s6 .5 6-2.700c0-2.500-2.800-6-6-6z" />
+                          </g>
+                        </svg>
+                      </span>
+                      <span class="text-[13px] font-semibold">
+                        milo.the.mutt
+                      </span>
+                      <span class="text-xs opacity-70">2h</span>
+                      <span class="ml-auto flex items-center gap-3.5">
+                        <svg width="18" height="18" viewBox="0 0 24 24">
+                          <circle cx="5" cy="12" r="1.8" fill="#fff"></circle>
+                          <circle cx="12" cy="12" r="1.8" fill="#fff"></circle>
+                          <circle cx="19" cy="12" r="1.8" fill="#fff"></circle>
+                        </svg>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#fff"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                        >
+                          <path d="M6 6l12 12M18 6 6 18"></path>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="absolute inset-0 box-border flex flex-col gap-3 px-5 pb-[18px] pt-[66px] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.4)]">
+                      <span class="flex items-center justify-between">
+                        <span class="text-[26px] font-bold tracking-[-0.02em]">
+                          Recall day
+                        </span>
+                        <span class="text-xs opacity-75">MON 12 OCT</span>
+                      </span>
+                      <div class="grid grid-cols-2 gap-x-3.5 gap-y-2.5">
+                        <span class="flex flex-col">
+                          <span class="text-[11px] font-semibold tracking-[0.06em] opacity-85">
+                            TIME
+                          </span>
+                          <span
+                            class="whitespace-nowrap text-[34px] font-bold leading-[1.05] tracking-[-0.04em]"
+                            style="color:#FFFFFF"
+                          >
+                            6m 12s
+                          </span>
+                        </span>
+                        <span class="flex flex-col">
+                          <span class="text-[11px] font-semibold tracking-[0.06em] opacity-85">
+                            REPS
+                          </span>
+                          <span
+                            class="whitespace-nowrap text-[34px] font-bold leading-[1.05] tracking-[-0.04em]"
+                            style="color:#FFFFFF"
+                          >
+                            12
+                          </span>
+                        </span>
+                        <span class="flex flex-col">
+                          <span class="text-[11px] font-semibold tracking-[0.06em] opacity-85">
+                            TREATS
+                          </span>
+                          <span
+                            class="whitespace-nowrap text-[34px] font-bold leading-[1.05] tracking-[-0.04em]"
+                            style="color:#FFFFFF"
+                          >
+                            24
+                          </span>
+                        </span>
+                        <span class="flex flex-col">
+                          <span class="text-[11px] font-semibold tracking-[0.06em] opacity-85">
+                            NEW BEST
+                          </span>
+                          <span
+                            class="whitespace-nowrap text-[34px] font-bold leading-[1.05] tracking-[-0.04em]"
+                            style="color:#D4FF3A"
+                          >
+                            1
+                          </span>
+                        </span>
+                      </div>
+                      <span class="mt-auto flex flex-wrap gap-[5px]">
+                        <span class="flex h-6 items-center rounded-xl bg-white/15 px-[9px] text-[11.5px] font-semibold">
+                          🏆 15 m recall
+                        </span>
+                        <span class="flex h-6 items-center rounded-xl bg-white/15 px-[9px] text-[11.5px] font-semibold">
+                          🥈 2nd best session
+                        </span>
+                        <span class="flex h-6 items-center rounded-xl bg-white/15 px-[9px] text-[11.5px] font-semibold">
+                          🔥 3-week streak
+                        </span>
+                      </span>
+                      <span class="flex items-center gap-2 text-sm font-semibold">
+                        <img
+                          alt="OffLeash AI app icon"
+                          loading="lazy"
+                          width="24"
+                          height="24"
+                          decoding="async"
+                          class="rounded-md"
+                          style="color:transparent"
+                          srcset="/images/scout/icon-96.webp 1x, /images/scout/icon-96.webp 2x"
+                          src="/images/scout/icon-96.webp"
+                        />
+                        OffLeash AI
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    class="absolute inset-x-0 bottom-0 flex h-16 items-center gap-2.5 px-[18px] text-white"
+                  >
+                    <span class="flex items-center pl-[7px]">
+                      <svg
+                        viewBox="0 0 40 40"
+                        width="22"
+                        height="22"
+                        class="-ml-[7px] box-border block rounded-full border-2 border-black bg-[#DBDBDB]"
+                      >
+                        <circle cx="20" cy="16" r="7" fill="#FFFFFF"></circle>
+                        <path
+                          d="M6 38c1-9 7-13 14-13s13 4 14 13z"
+                          fill="#FFFFFF"
+                        ></path>
+                      </svg>
+                      <svg
+                        viewBox="0 0 40 40"
+                        width="22"
+                        height="22"
+                        class="-ml-[7px] box-border block rounded-full border-2 border-black bg-[#DBDBDB]"
+                      >
+                        <circle cx="20" cy="16" r="7" fill="#FFFFFF"></circle>
+                        <path
+                          d="M6 38c1-9 7-13 14-13s13 4 14 13z"
+                          fill="#FFFFFF"
+                        ></path>
+                      </svg>
+                      <svg
+                        viewBox="0 0 40 40"
+                        width="22"
+                        height="22"
+                        class="-ml-[7px] box-border block rounded-full border-2 border-black bg-[#DBDBDB]"
+                      >
+                        <circle cx="20" cy="16" r="7" fill="#FFFFFF"></circle>
+                        <path
+                          d="M6 38c1-9 7-13 14-13s13 4 14 13z"
+                          fill="#FFFFFF"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span class="flex flex-col leading-[1.15]">
+                      <span class="text-xs font-semibold">Activity</span>
+                      <span class="text-[11px] opacity-70">Seen by 48</span>
+                    </span>
+                    <span class="ml-auto flex items-center gap-4">
+                      <span class="flex items-center gap-[5px] text-xs font-semibold">
+                        <svg width="19" height="19" viewBox="0 0 24 24">
+                          <path
+                            d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10z"
+                            fill="#FF3B5C"
+                          ></path>
+                        </svg>
+                        21
+                      </span>
+                      <svg
+                        width="19"
+                        height="19"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M21 3 3 10.5l7 2.5 2.5 7z"></path>
+                        <path d="m10 13 4-4"></path>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          id="widgets"
+          class="flex scroll-mt-28 flex-col gap-6 overflow-hidden rounded-[32px] bg-[#1F2A06] p-6 text-[#F4F4F5] sm:p-8"
+        >
+          <div class="flex flex-col gap-3">
+            <span class="text-sm font-semibold tracking-[0.1em] text-jl-accent">
+              WIDGETS
+            </span>
+            <h3 class="m-0 text-[30px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
+              Your dog’s week, on your home screen.
+            </h3>
+            <p class="m-0 max-w-[460px] text-base leading-normal text-[#B9C29E] sm:text-lg">
+              Weekly goal, streak, next session and a +1 counter, right on your
+              home screen.
+            </p>
+          </div>
+          <div class="flex justify-center">
+            <div class="sm:w-[872px] sm:[zoom:0.58] md:[zoom:0.73] lg:[zoom:0.44] xl:[zoom:0.555] min-[1400px]:[zoom:0.6]">
+              <div class="box-border flex w-full flex-col items-center gap-4 sm:gap-6">
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                  <div class="box-border flex h-[200px] w-[200px] shrink-0 flex-col justify-between rounded-[32px] p-[18px] max-sm:[zoom:0.72] items-center bg-[#161618] text-[#F4F4F5]">
+                    <span class="text-xs font-semibold tracking-[0.1em] text-[#A1A1AA]">
+                      WEEKLY GOAL
+                    </span>
+                    <div class="relative" style="width:96px;height:96px">
+                      <svg
+                        aria-hidden="true"
+                        width="96"
+                        height="96"
+                        viewBox="0 0 96 96"
+                      >
+                        <circle
+                          cx="48"
+                          cy="48"
+                          r="43"
+                          fill="none"
+                          stroke="#2C2C30"
+                          stroke-width="10"
+                        ></circle>
+                        <circle
+                          cx="48"
+                          cy="48"
+                          r="43"
+                          fill="none"
+                          stroke="#D4FF3A"
+                          stroke-width="10"
+                          stroke-linecap="round"
+                          stroke-dasharray="270.1769682087222"
+                          stroke-dashoffset="67.54424205218055"
+                          transform="rotate(-90 48 48)"
+                        ></circle>
+                      </svg>
+                      <span class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span
+                          class="font-mono font-semibold tracking-[-0.04em]"
+                          style="font-size:23px"
+                        >
+                          3/4
+                        </span>
+                        <span class="text-xs text-[#A1A1AA]">this week</span>
+                      </span>
+                    </div>
+                    <span
+                      role="img"
+                      aria-label="Trained Monday, Tuesday and Thursday; today is Saturday"
+                      class="flex"
+                      style="gap:6px"
+                    >
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:#D4FF3A"
+                      ></span>
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:#D4FF3A"
+                      ></span>
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:#34343A"
+                      ></span>
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:#D4FF3A"
+                      ></span>
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:#34343A"
+                      ></span>
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:transparent;border:2px solid #F4F4F5"
+                      ></span>
+                      <span
+                        class="box-border block rounded-full"
+                        style="width:14px;height:14px;background:#34343A"
+                      ></span>
+                    </span>
+                  </div>
+                  <div class="box-border flex h-[200px] w-[200px] shrink-0 flex-col justify-between rounded-[32px] p-[18px] max-sm:[zoom:0.72] bg-[#161618] text-[#F4F4F5]">
+                    <span class="flex items-end justify-between">
+                      <span class="text-xs font-semibold tracking-[0.1em] text-[#A1A1AA]">
+                        STREAK
+                      </span>
+                      <span aria-hidden="true" class="flex items-end gap-[3px]">
+                        <span
+                          class="block w-2.5 rounded-[3px]"
+                          style="height:10px;background:#34343A"
+                        ></span>
+                        <span
+                          class="block w-2.5 rounded-[3px]"
+                          style="height:16px;background:#34343A"
+                        ></span>
+                        <span
+                          class="block w-2.5 rounded-[3px]"
+                          style="height:12px;background:#34343A"
+                        ></span>
+                        <span
+                          class="block w-2.5 rounded-[3px]"
+                          style="height:20px;background:#34343A"
+                        ></span>
+                        <span
+                          class="block w-2.5 rounded-[3px]"
+                          style="height:24px;background:#34343A"
+                        ></span>
+                        <span
+                          class="block w-2.5 rounded-[3px]"
+                          style="height:30px;background:#D4FF3A"
+                        ></span>
+                      </span>
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="font-mono text-[64px] font-semibold leading-none tracking-[-0.05em]">
+                        6
+                      </span>
+                      <span class="text-[15px] font-medium">
+                        weeks in a row
+                      </span>
+                    </span>
+                    <span class="text-[13px] text-[#A1A1AA]">
+                      Best <span class="font-mono text-[#F4F4F5]">9</span>
+                    </span>
+                  </div>
+                  <div class="box-border flex h-[200px] w-[424px] shrink-0 rounded-[32px] bg-[#161618] px-5 py-[18px] text-[#F4F4F5] max-sm:[zoom:0.72] items-stretch gap-[18px]">
+                    <div class="flex flex-1 flex-col gap-2">
+                      <span class="text-xs font-semibold tracking-[0.1em] text-[#A1A1AA]">
+                        NEXT SESSION
+                      </span>
+                      <span class="mt-1 flex items-center gap-2.5">
+                        <span class="block h-[34px] w-[34px] shrink-0 rounded-[10px] bg-[#4D4DFF]"></span>
+                        <span class="text-[22px] font-bold tracking-[-0.02em]">
+                          Loose leash
+                        </span>
+                      </span>
+                      <span class="text-[13px] text-[#A1A1AA]">
+                        Last done yesterday
+                      </span>
+                      <span class="mt-auto flex h-10 items-center gap-1.5 self-start rounded-[20px] bg-jl-accent px-[22px] text-[15px] font-semibold text-jl-onaccent">
+                        <svg
+                          aria-hidden="true"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M6 4v16l14-8z" fill="currentColor"></path>
+                        </svg>
+                        Start
+                      </span>
+                    </div>
+                    <div class="flex flex-col items-center justify-between">
+                      <div class="relative" style="width:104px;height:104px">
+                        <svg
+                          aria-hidden="true"
+                          width="104"
+                          height="104"
+                          viewBox="0 0 104 104"
+                        >
+                          <circle
+                            cx="52"
+                            cy="52"
+                            r="47"
+                            fill="none"
+                            stroke="#2C2C30"
+                            stroke-width="10"
+                          ></circle>
+                          <circle
+                            cx="52"
+                            cy="52"
+                            r="47"
+                            fill="none"
+                            stroke="#D4FF3A"
+                            stroke-width="10"
+                            stroke-linecap="round"
+                            stroke-dasharray="295.3097094374406"
+                            stroke-dashoffset="73.82742735936014"
+                            transform="rotate(-90 52 52)"
+                          ></circle>
+                        </svg>
+                        <span class="absolute inset-0 flex flex-col items-center justify-center">
+                          <span
+                            class="font-mono font-semibold tracking-[-0.04em]"
+                            style="font-size:24px"
+                          >
+                            3/4
+                          </span>
+                          <span class="text-xs text-[#A1A1AA]">this week</span>
+                        </span>
+                      </div>
+                      <span
+                        role="img"
+                        aria-label="Trained Monday, Tuesday and Thursday; today is Saturday"
+                        class="flex"
+                        style="gap:5px"
+                      >
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:#D4FF3A"
+                        ></span>
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:#D4FF3A"
+                        ></span>
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:#34343A"
+                        ></span>
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:#D4FF3A"
+                        ></span>
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:#34343A"
+                        ></span>
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:transparent;border:2px solid #F4F4F5"
+                        ></span>
+                        <span
+                          class="box-border block rounded-full"
+                          style="width:11px;height:11px;background:#34343A"
+                        ></span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                  <div class="box-border flex h-[200px] w-[200px] shrink-0 flex-col justify-between rounded-[32px] p-[18px] max-sm:[zoom:0.72] bg-[#161618] text-[#F4F4F5]">
+                    <span class="text-xs font-semibold tracking-[0.1em] text-[#A1A1AA]">
+                      GOOD SITS
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="font-mono text-[56px] font-semibold leading-none tracking-[-0.05em]">
+                        6
+                      </span>
+                      <span class="text-[13px] text-[#A1A1AA]">
+                        today · 157 all time
+                      </span>
+                    </span>
+                    <span class="flex gap-2">
+                      <span class="flex h-10 flex-1 items-center justify-center rounded-[14px] bg-[#2C2C30] font-mono text-[15px] font-semibold">
+                        +5
+                      </span>
+                      <span class="flex h-10 flex-1 items-center justify-center rounded-[14px] bg-jl-accent font-mono text-[15px] font-semibold text-jl-onaccent">
+                        +1
+                      </span>
+                    </span>
+                  </div>
+                  <div class="box-border flex h-[200px] w-[200px] shrink-0 flex-col justify-between rounded-[32px] p-[18px] max-sm:[zoom:0.72] bg-jl-accent text-jl-onaccent">
+                    <span class="text-xs font-bold tracking-[0.1em] opacity-65">
+                      WALK
+                    </span>
+                    <span class="flex flex-col gap-0.5">
+                      <span class="text-[21px] font-bold tracking-[-0.02em]">
+                        Morning walk
+                      </span>
+                      <span class="font-mono text-[13px] font-medium opacity-70">
+                        30/30 × 10 · 10:00
+                      </span>
+                    </span>
+                    <span class="flex items-center justify-between">
+                      <span class="text-[13px] font-semibold">Best 82%</span>
+                      <span class="flex h-12 w-12 items-center justify-center rounded-full bg-jl-onaccent text-jl-accent">
+                        <svg
+                          aria-hidden="true"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M7 4.5v15L19.5 12z"
+                            fill="currentColor"
+                          ></path>
+                        </svg>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="box-border flex h-[200px] w-[424px] shrink-0 rounded-[32px] bg-[#161618] px-5 py-[18px] text-[#F4F4F5] max-sm:[zoom:0.72] flex-col justify-between">
+                    <span class="flex items-center justify-between">
+                      <span class="text-xs font-semibold tracking-[0.1em] text-[#A1A1AA]">
+                        LATEST BEST
+                      </span>
+                      <span class="flex h-6 items-center rounded-[7px] bg-jl-accent px-2 font-mono text-[11px] font-semibold text-jl-onaccent">
+                        BEST
+                      </span>
+                    </span>
+                    <span class="flex items-end justify-between gap-4">
+                      <span class="flex flex-col gap-0.5">
+                        <span class="text-[17px] font-semibold">Recall</span>
+                        <span class="font-mono text-[40px] font-semibold leading-[1.05] tracking-[-0.04em]">
+                          15 m
+                        </span>
+                        <span class="text-[13px] font-semibold text-jl-accent">
+                          +5 m · Monday
+                        </span>
+                      </span>
+                      <svg
+                        role="img"
+                        aria-label="Best recall distance rising over 6 weeks"
+                        width="170"
+                        height="60"
+                        viewBox="0 0 240 52"
+                      >
+                        <polyline
+                          points="0,44 40,40 80,36 120,30 160,30 200,20 240,8"
+                          fill="none"
+                          stroke="#D4FF3A"
+                          stroke-width="4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></polyline>
+                        <circle cx="240" cy="8" r="6" fill="#D4FF3A"></circle>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          id="howto"
+          class="flex scroll-mt-28 flex-col gap-6 overflow-hidden rounded-[32px] bg-jl-s1 p-6 sm:p-8"
+        >
+          <div class="flex flex-col gap-3">
+            <span class="text-sm font-semibold tracking-[0.1em] text-jl-ink">
+              HOW TO
+            </span>
+            <h3 class="m-0 text-[30px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
+              Not sure how? Watch it in one tap.
+            </h3>
+            <p class="m-0 max-w-[460px] text-base leading-normal text-jl-muted sm:text-lg">
+              Every skill has a Watch now button that opens a short demo. No
+              typing into search with treat dust on your thumbs.
+            </p>
+          </div>
+          <div class="mt-auto flex justify-center">
+            <div class="[zoom:0.52] sm:[zoom:0.85] md:[zoom:0.9] lg:[zoom:0.68] xl:[zoom:0.85] min-[1400px]:[zoom:0.92]">
+              <div class="relative h-[540px] w-[560px]">
+                <div class="absolute left-0 top-[90px] box-border flex w-[330px] flex-col gap-3.5 rounded-[26px] bg-jl-s1 p-[18px] shadow-[0_24px_60px_rgba(17,17,19,0.12)]">
+                  <span class="flex items-center gap-3">
+                    <span class="flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-jl-soft font-mono text-xs font-semibold text-jl-ink">
+                      HT
+                    </span>
+                    <span class="flex flex-col gap-px">
+                      <span class="text-lg font-semibold tracking-[-0.015em]">
+                        Hand target
+                      </span>
+                      <span class="text-[13px] text-jl-muted">
+                        Rep 2 of 3 · 1 m away
+                      </span>
+                    </span>
+                  </span>
+                  <span class="flex gap-2">
+                    <span class="flex h-[34px] items-center rounded-[17px] bg-jl-bg px-3 text-[13px] font-medium text-jl-muted">
+                      Break 0:30
+                    </span>
+                    <span class="flex h-[34px] items-center gap-1.5 rounded-[17px] bg-jl-accent px-3 text-[13px] font-semibold text-jl-onaccent shadow-[0_0_0_4px_rgba(212,255,58,0.22)]">
+                      <svg
+                        aria-hidden="true"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="3" y="5" width="18" height="14" rx="4"></rect>
+                        <path
+                          d="M10 9.2v5.6l4.8-2.8z"
+                          fill="currentColor"
+                        ></path>
+                      </svg>
+                      Watch now
+                    </span>
+                  </span>
+                  <span class="block h-px bg-jl-line"></span>
+                  <span class="grid grid-cols-[30px_1fr_1fr] gap-1.5 font-mono text-[13px] font-medium text-jl-muted">
+                    <span>1</span>
+                    <span>0.5 m</span>
+                    <span>5</span>
+                    <span class="text-jl-text">2</span>
+                    <span class="text-jl-text">1 m</span>
+                    <span class="text-jl-text">5</span>
+                  </span>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  width="90"
+                  height="60"
+                  viewBox="0 0 90 60"
+                  class="absolute left-[300px] top-[150px]"
+                >
+                  <path
+                    d="M6 46 C30 10, 58 6, 82 20"
+                    fill="none"
+                    stroke="#4A6B00"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-dasharray="2 8"
+                  ></path>
+                  <path
+                    d="M72 12 L84 21 L70 27"
+                    fill="none"
+                    stroke="#4A6B00"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                <div
+                  role="img"
+                  aria-label="A short demo of a hand target, paused in a video player"
+                  class="absolute right-0 top-0 box-border h-[510px] w-[256px] overflow-hidden rounded-[32px] border-[6px] border-jl-frame bg-black shadow-[0_34px_80px_rgba(17,17,19,0.28)]"
+                >
+                  <div class="absolute inset-x-0 bottom-12 top-0 bg-[#1E2026]">
+                    <img
+                      alt="Illustration of Scout reaching for a treat in a hand"
+                      loading="lazy"
+                      decoding="async"
+                      class="object-cover"
+                      style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+                      sizes="244px"
+                      srcset="/images/landing/howto-320.webp 32w, /images/landing/howto-320.webp 48w, /images/landing/howto-320.webp 64w, /images/landing/howto-320.webp 96w, /images/landing/howto-320.webp 128w, /images/landing/howto-320.webp 256w, /images/landing/howto-480.webp 384w, /images/landing/howto.webp 640w, /images/landing/howto.webp 750w, /images/landing/howto.webp 828w, /images/landing/howto.webp 1080w, /images/landing/howto.webp 1200w, /images/landing/howto.webp 1920w, /images/landing/howto.webp 2048w, /images/landing/howto.webp 3840w"
+                      src="/images/landing/howto.webp"
+                    />
+                  </div>
+                  <div class="absolute inset-x-0 top-0 h-[70px] bg-[linear-gradient(0deg,rgba(0,0,0,0),rgba(0,0,0,0.5))]"></div>
+                  <div class="absolute inset-x-0 bottom-12 h-[200px] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.75)_75%)]"></div>
+                  <div
+                    aria-hidden="true"
+                    class="absolute right-3 top-3 flex items-center gap-3.5"
+                  >
+                    <svg
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path>
+                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <circle cx="5" cy="12" r="1.8" fill="#fff"></circle>
+                      <circle cx="12" cy="12" r="1.8" fill="#fff"></circle>
+                      <circle cx="19" cy="12" r="1.8" fill="#fff"></circle>
+                    </svg>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    class="absolute left-1/2 top-[42%] flex h-[58px] w-[58px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45"
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <path d="M8 5.2v13.6L19 12z" fill="#fff"></path>
+                    </svg>
+                  </span>
+                  <div
+                    aria-hidden="true"
+                    class="absolute bottom-[62px] right-1.5 flex w-11 flex-col items-center gap-[11px] text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.4)]"
+                  >
+                    <span class="flex flex-col items-center gap-0.5 text-[10.5px] font-semibold">
+                      <svg
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10z"></path>
+                      </svg>
+                      64
+                    </span>
+                    <span class="flex flex-col items-center gap-0.5 text-[10.5px] font-semibold">
+                      <svg
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 5h16v10H10l-4 4v-4H4z"></path>
+                      </svg>
+                      7
+                    </span>
+                    <span class="flex flex-col items-center gap-0.5 text-[10.5px] font-semibold">
+                      <svg
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M6 4h12v16l-6-4-6 4z"></path>
+                      </svg>
+                      Save
+                    </span>
+                    <span class="flex flex-col items-center gap-0.5 text-[10.5px] font-semibold">
+                      <svg
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M14 5l6 6-6 6M20 11h-8a7 7 0 0 0-7 7"></path>
+                      </svg>
+                      Share
+                    </span>
+                    <span class="flex flex-col items-center gap-0.5 text-[10.5px] font-semibold">
+                      <svg
+                        width="21"
+                        height="21"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4M12 9v6M9 12h6"></path>
+                      </svg>
+                      Remix
+                    </span>
+                    <span class="box-border flex h-7 w-7 items-center justify-center rounded-[7px] border-2 border-white bg-[#FF6A3D] text-[10px] font-extrabold">
+                      S
+                    </span>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    class="absolute bottom-[60px] left-3 right-[54px] flex flex-col gap-[7px] text-white"
+                  >
+                    <span class="flex items-center gap-[7px]">
+                      <span class="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-[#FF6A3D] text-[11px] font-extrabold">
+                        S
+                      </span>
+                      <span class="text-xs font-semibold">@scout</span>
+                      <span class="flex h-6 items-center rounded-xl bg-white px-2.5 text-[10.5px] font-bold text-[#0F0F0F]">
+                        Follow
+                      </span>
+                    </span>
+                    <span class="truncate text-xs leading-[1.3]">
+                      🐾 Teach a hand target in 30 seconds
+                    </span>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    class="absolute inset-x-0 bottom-0 flex h-12 items-center justify-around border-t border-[#272727] bg-[#0F0F0F] text-white"
+                  >
+                    <span class="flex flex-col items-center gap-px text-[8.5px]">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"></path>
+                      </svg>
+                      Home
+                    </span>
+                    <span class="flex flex-col items-center gap-px text-[8.5px]">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M9 4l9 5-6 3 6 3-9 5V4z"></path>
+                      </svg>
+                      Demos
+                    </span>
+                    <span class="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#272727]">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      >
+                        <path d="M12 6v12M6 12h12"></path>
+                      </svg>
+                    </span>
+                    <span class="flex flex-col items-center gap-px text-[8.5px]">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 8h16v12H4zM7 4h10M10 11v6l5-3z"></path>
+                      </svg>
+                      Skills
+                    </span>
+                    <span class="flex flex-col items-center gap-px text-[8.5px]">
+                      <span class="block h-[17px] w-[17px] rounded-full bg-jl-accent"></span>
+                      You
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      id="start"
+      class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] grid scroll-mt-28 items-center gap-14 pt-24 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-20 lg:pt-[110px] xl:grid-cols-[minmax(0,1fr)_520px]"
+    >
+      <div class="flex flex-col gap-[18px]">
+        <span class="text-sm font-semibold tracking-[0.1em] text-jl-ink">
+          GET STARTED
+        </span>
+        <h2 class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]">
+          Already tried everything? Bring it along.
+        </h2>
+        <p class="m-0 max-w-[520px] text-[19px] leading-normal text-jl-muted">
+          Paste your notes, your trainer’s homework or a rant about the mail
+          carrier. Scout sorts it into skills, reps and a sensible order, and
+          keeps the cue words your dog already knows.
+        </p>
+        <div class="mt-2.5 grid max-w-[560px] gap-3 sm:grid-cols-2">
+          <div class="flex items-center gap-3.5 rounded-[20px] bg-jl-s1 px-[18px] py-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-jl-s2">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="text-base font-semibold">Your notes</span>
+              <span class="text-sm text-jl-muted">however messy</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-3.5 rounded-[20px] bg-jl-s1 px-[18px] py-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-jl-s2">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="text-base font-semibold">Your trainer</span>
+              <span class="text-sm text-jl-muted">their homework or plan</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-3.5 rounded-[20px] bg-jl-s1 px-[18px] py-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-jl-s2">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="text-base font-semibold">Puppy class</span>
+              <span class="text-sm text-jl-muted">the handout you kept</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-3.5 rounded-[20px] bg-jl-s1 px-[18px] py-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-jl-s2">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 4v11M7 10l5 5 5-5M5 19h14"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="text-base font-semibold">Nothing yet</span>
+              <span class="text-sm text-jl-muted">just tell Scout</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="relative flex flex-col gap-[18px]">
+        <div
+          aria-label="Example of a messy pasted note about a dog"
+          class="-rotate-2 rounded-[28px] bg-jl-s1 px-6 py-[26px] font-mono text-base leading-[1.65] text-jl-muted shadow-[0_20px_50px_rgba(0,0,0,0.08)] sm:px-[30px] sm:text-[19px]"
+        >
+          milo is a MENACE today
+          <br />
+          comes when called (only at home)
+          <br />
+          pulls on leash 24/7
+          <br />
+          jumps on everyone
+          <br />
+          stay = 3 secs max
+        </div>
+        <div aria-hidden="true" class="flex justify-center text-jl-ink">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14M6 13l6 6 6-6"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-3 rounded-[28px] bg-jl-s1 px-[18px] pb-2.5 pt-[18px] shadow-[0_24px_60px_rgba(17,17,19,0.12)]">
+          <div class="flex items-center gap-3.5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#4D4DFF] text-white">
+              <svg
+                aria-hidden="true"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              >
+                <g fill="currentColor" stroke="none">
+                  <ellipse cx="5.500" cy="11" rx="2.400" ry="3" />
+                  <ellipse cx="9.700" cy="6" rx="2.400" ry="3.200" />
+                  <ellipse cx="14.700" cy="6" rx="2.400" ry="3.200" />
+                  <ellipse cx="18.900" cy="11" rx="2.400" ry="3" />
+                  <path d="M12.200 11.500c-3.200 0-6 3.500-6 6 0 3.200 3.400 2.700 6 2.700s6 .5 6-2.700c0-2.500-2.800-6-6-6z" />
+                </g>
+              </svg>
+            </span>
+            <span class="flex flex-1 flex-col gap-0.5">
+              <span class="text-xl font-semibold tracking-[-0.02em]">
+                Milo’s first plan
+              </span>
+              <span class="text-[13px] text-jl-muted">
+                4 skills · 5 min a day
+              </span>
+            </span>
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-jl-accent text-jl-onaccent">
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+              >
+                <path d="M8 5.2v13.6L19 12z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-3 px-1 py-2.5">
+              <span class="w-6 font-mono text-[13px] font-medium text-jl-muted">
+                01
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="text-base font-semibold">Recall</span>
+                <span class="text-[13px] text-jl-muted">Yard, then park</span>
+              </span>
+              <span class="flex h-8 min-w-[58px] items-center justify-center rounded-xl bg-jl-s2 px-2.5 font-mono text-sm font-medium">
+                5 m
+              </span>
+            </div>
+            <div class="flex items-center gap-3 px-1 py-2.5 border-t border-jl-line">
+              <span class="w-6 font-mono text-[13px] font-medium text-jl-muted">
+                02
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="text-base font-semibold">Loose leash</span>
+                <span class="text-[13px] text-jl-muted">
+                  Quiet street first
+                </span>
+              </span>
+              <span class="flex h-8 min-w-[58px] items-center justify-center rounded-xl bg-jl-s2 px-2.5 font-mono text-sm font-medium">
+                3 × 1 min
+              </span>
+            </div>
+            <div class="flex items-center gap-3 px-1 py-2.5 border-t border-jl-line">
+              <span class="w-6 font-mono text-[13px] font-medium text-jl-muted">
+                03
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="text-base font-semibold">Four on the floor</span>
+                <span class="text-[13px] text-jl-ink">New skill</span>
+              </span>
+              <span class="flex h-8 min-w-[58px] items-center justify-center rounded-xl bg-jl-s2 px-2.5 font-mono text-sm font-medium">
+                3 × 5
+              </span>
+            </div>
+            <div class="flex items-center gap-3 px-1 py-2.5 border-t border-jl-line">
+              <span class="w-6 font-mono text-[13px] font-medium text-jl-muted">
+                04
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="text-base font-semibold">Stay</span>
+                <span class="text-[13px] text-jl-muted">
+                  Add one second at a time
+                </span>
+              </span>
+              <span class="flex h-8 min-w-[58px] items-center justify-center rounded-xl bg-jl-s2 px-2.5 font-mono text-sm font-medium">
+                3 × 5 s
+              </span>
+            </div>
+          </div>
+        </div>
+        <img
+          alt="Scout the dog peeking over a bone"
+          loading="lazy"
+          width="140"
+          height="140"
+          decoding="async"
+          class="absolute -right-2 -top-[70px] h-[100px] w-[100px] object-contain sm:-right-[50px] sm:h-[140px] sm:w-[140px]"
+          style="color:transparent"
+          srcset="/images/scout/scout-peek-320.webp 1x, /images/scout/scout-peek-480.webp 2x"
+          src="/images/scout/scout-peek-480.webp"
+        />
+      </div>
+    </section>
+
+    <section
+      id="faq"
+      class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] grid scroll-mt-28 gap-10 pt-24 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-20 lg:pt-[110px]"
+    >
+      <div class="flex flex-col gap-4">
+        <h2 class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]">
+          Questions, answered.
+        </h2>
+        <p class="m-0 text-[17px] leading-normal text-jl-muted">
+          Something else?{" "}
+          <a
+            href="mailto:hello@offleash.example"
+            class="font-semibold text-jl-ink underline"
+          >
+            Contact us
+          </a>
+        </p>
+        <figure class="m-0 mt-6 flex flex-col gap-3 rounded-[28px] bg-jl-s1 p-5">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="flex flex-col items-center gap-1">
+              <img
+                alt="Scout, Ruff"
+                loading="lazy"
+                width="120"
+                height="120"
+                decoding="async"
+                class="aspect-square h-auto w-full max-w-[120px] object-contain"
+                style="color:transparent"
+                srcset="/images/scout/scout-ruff-160.webp 1x, /images/scout/scout-ruff-320.webp 2x"
+                src="/images/scout/scout-ruff-320.webp"
+              />
+              <span class="text-center text-[13px] font-semibold">😬 Ruff</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <img
+                alt="Scout, Good"
+                loading="lazy"
+                width="120"
+                height="120"
+                decoding="async"
+                class="aspect-square h-auto w-full max-w-[120px] object-contain"
+                style="color:transparent"
+                srcset="/images/scout/scout-good-160.webp 1x, /images/scout/scout-good-320.webp 2x"
+                src="/images/scout/scout-good-320.webp"
+              />
+              <span class="text-center text-[13px] font-semibold">👍 Good</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <img
+                alt="Scout, Nailed it"
+                loading="lazy"
+                width="120"
+                height="120"
+                decoding="async"
+                class="aspect-square h-auto w-full max-w-[120px] object-contain"
+                style="color:transparent"
+                srcset="/images/scout/scout-nailed-160.webp 1x, /images/scout/scout-nailed-320.webp 2x"
+                src="/images/scout/scout-nailed-320.webp"
+              />
+              <span class="text-center text-[13px] font-semibold">
+                🔥 Nailed it
+              </span>
+            </div>
+          </div>
+          <figcaption class="text-[15px] leading-normal text-jl-muted">
+            <span class="font-semibold text-jl-text">Meet Scout.</span> Part
+            trainer, part cheerleader. One look tells you how the session went.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="grid content-start gap-x-12 md:grid-cols-2">
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            Does it work for older dogs?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Yes, old dogs learn new tricks. Scout sets the pace and session
+            length by age and energy.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            What training methods do you use?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Rewards. We mark what your dog gets right and pay for it. No shock,
+            prong or choke collars.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            Does it replace a real trainer?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Not for everything. For biting, aggression or severe anxiety, see
+            your vet or a qualified behavior professional.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            How long are the sessions?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            About five minutes. Short and often beats an hour on Sunday, for
+            both of you.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            Can I train more than one dog?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Yes. Each dog gets a profile, a plan and a history of their own.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            What do I need to begin?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            A dog, a leash and treats small enough to eat in one bite.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            What will it cost?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            We’re still deciding. You’ll see the price before you sign up for
+            anything.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            When can I get it?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Soon, on iPhone and Android.{" "}
+            <a href="#waitlist" class="font-semibold underline">
+              Join the waitlist
+            </a>{" "}
+            and we’ll email you when it’s ready.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

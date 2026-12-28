@@ -1,0 +1,146 @@
+/* Blog, legal and 404 pages. The homepage is styled by public/assets/css. */
+.hero,
+.article {
+  padding: clamp(8rem, 14vw, 11rem) clamp(1rem, 4vw, 3rem)
+    clamp(3rem, 6vw, 5rem);
+}
+.hero {
+  border-radius: 0 0 40px 40px;
+  background: #d4ff3a;
+}
+.hero h1 {
+  font-size: clamp(3.75rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.hero p {
+  margin-top: 1.5rem;
+  color: rgb(11 11 12 / 0.7);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+}
+.button {
+  display: inline-block;
+  padding: 0.9rem 1.4rem;
+  border-radius: 1rem;
+  background: #111113;
+  color: #f4f4f2;
+  font-weight: 600;
+}
+.button:hover {
+  opacity: 0.85;
+}
+.meta {
+  color: #5f5f58;
+  font-size: 0.9375rem;
+}
+.article {
+  max-width: 50rem;
+  margin-inline: auto;
+  overflow-wrap: break-word;
+}
+.article h1 {
+  margin-block: 1rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Line up with the header on wide screens. */
+@media (width >= 1280px) {
+  .hero,
+  .posts {
+    padding-inline: 5rem !important;
+  }
+}
+@media (width >= 1400px) {
+  .hero,
+  .posts {
+    padding-inline: max(120px, 50vw - 600px) !important;
+  }
+}
+
+/* Text of posts and legal pages. */
+.body {
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.body > * + * {
+  margin-top: 1.25em;
+}
+.body > :is(h2, h3) {
+  margin-top: 2em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.body > h2 {
+  font-size: 1.875rem;
+}
+.body > h3 {
+  font-size: 1.375rem;
+}
+.body > :is(h2, h3) + * {
+  margin-top: 0.8em;
+}
+.body :is(strong, th) {
+  font-weight: 600;
+}
+.body a {
+  color: #3a5400;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.body :is(ul, ol) {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+.body ol {
+  list-style: decimal;
+}
+.body li + li {
+  margin-top: 0.5em;
+}
+.body blockquote {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  background: #d4ff3a;
+  font-weight: 500;
+}
+.body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+}
+/* Wrap long lines so nothing is cut off on phones. */
+.body pre {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.body table {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5rem 1.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+.body :is(th, td) {
+  min-width: 8rem;
+  padding: 0.85em 1.25em 0.85em 0;
+  border-bottom: 1px solid #e5e5e0;
+  text-align: left;
+  vertical-align: top;
+}
+.body tbody tr:last-child td {
+  border-bottom: 0;
+}

@@ -1,0 +1,137 @@
+<header class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none bg-transparent">
+  <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] flex h-20 items-center gap-6 lg:h-24 lg:gap-10">
+    <a class="flex items-center gap-3 text-jl-text" href="/">
+      <img
+        alt="OffLeash AI app icon"
+        loading="lazy"
+        width="36"
+        height="36"
+        decoding="async"
+        class="block shrink-0 rounded-lg"
+        style="color:transparent"
+        srcset="/images/scout/icon-96.webp 1x, /images/scout/icon-96.webp 2x"
+        src="/images/scout/icon-96.webp"
+      />
+      <span class="whitespace-nowrap text-[22px] font-semibold tracking-[-0.02em]">
+        OffLeash AI
+      </span>
+    </a>
+    <nav
+      aria-label="Main"
+      class="hidden flex-1 justify-center gap-6 whitespace-nowrap text-base lg:flex"
+    >
+      <a
+        href="/#why"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        Why OffLeash
+      </a>
+      <a
+        href="/#features"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        Features
+      </a>
+      <a
+        href="/#walks"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        Walks
+      </a>
+      <a
+        href="/#widgets"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        Widgets
+      </a>
+      <a
+        href="/#start"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        Get started
+      </a>
+      <a
+        href="/#faq"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        FAQ
+      </a>
+      <a
+        href="/blog/"
+        class="text-jl-text/70 transition-colors hover:text-jl-text"
+      >
+        Blog
+      </a>
+    </nav>
+    <div class="ml-auto flex items-center gap-3 lg:ml-0">
+      <a
+        href="mailto:hello@offleash.example?subject=Skill%20suggestion"
+        aria-label="Suggest a skill"
+        title="Suggest a skill"
+        class="flex h-[50px] shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl bg-jl-text px-[14px] text-[15px] font-semibold text-jl-bg transition-opacity hover:opacity-85 md:px-[18px] lg:px-[14px]"
+      >
+        <svg
+          aria-hidden="true"
+          class="block shrink-0"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <ellipse cx="5.500" cy="11" rx="2.400" ry="3" />
+          <ellipse cx="9.700" cy="6" rx="2.400" ry="3.200" />
+          <ellipse cx="14.700" cy="6" rx="2.400" ry="3.200" />
+          <ellipse cx="18.900" cy="11" rx="2.400" ry="3" />
+          <path d="M12.200 11.500c-3.200 0-6 3.500-6 6 0 3.200 3.400 2.700 6 2.700s6 .5 6-2.700c0-2.500-2.800-6-6-6z" />
+        </svg>
+        <span class="hidden md:inline lg:hidden">
+          Suggest a skill
+        </span>
+      </a>
+      <div class="badge shrink-0">
+        <a
+          href="#waitlist"
+          class="flex shrink-0 items-center border border-[#E5E5E0] bg-white text-[#111113] h-[50px] gap-2.5 rounded-[11px] pl-2.5 pr-[17px]"
+          style="font-family:Helvetica, Arial, sans-serif"
+        >
+          <svg aria-hidden="true" width="31" height="31" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" fill="#D4FF3A" />
+            <g transform="translate(6.500 6) scale(1.120)" fill="#111113">
+              <ellipse cx="5.500" cy="11" rx="2.400" ry="3" />
+              <ellipse cx="9.700" cy="6" rx="2.400" ry="3.200" />
+              <ellipse cx="14.700" cy="6" rx="2.400" ry="3.200" />
+              <ellipse cx="18.900" cy="11" rx="2.400" ry="3" />
+              <path d="M12.200 11.500c-3.200 0-6 3.500-6 6 0 3.200 3.400 2.700 6 2.700s6 .5 6-2.700c0-2.500-2.800-6-6-6z" />
+            </g>
+          </svg>
+          <span class="flex flex-col leading-[1.05]">
+            <span class="font-bold tracking-[0.04em] text-[9px]">
+              COMING SOON
+            </span>{" "}
+            <span class="mt-0.5 font-bold tracking-[-0.01em] text-base">
+              iPhone and Android
+            </span>
+          </span>
+        </a>
+      </div>
+      <a
+        href="#waitlist"
+        class="flex h-[50px] shrink-0 items-center whitespace-nowrap rounded-2xl bg-jl-text px-[22px] text-[15px] font-semibold text-jl-bg transition-opacity hover:opacity-85"
+      >
+        Join
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Only where it fits next to the menu. */
+  .badge {
+    display: none;
+  }
+  @media (640px <= width < 1024px), (width >= 1400px) {
+    .badge {
+      display: block;
+    }
+  }
+</style>
