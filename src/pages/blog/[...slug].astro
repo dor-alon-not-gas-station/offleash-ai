@@ -1,7 +1,6 @@
 ---
 import { render } from "astro:content";
 import { getPosts } from "../../blog";
-import Header from "../../components/Header.astro";
 import PostDate from "../../components/PostDate.astro";
 import Base from "../../layouts/Base.astro";
 import { site } from "../../site";
@@ -31,111 +30,35 @@ const structuredData = {
 };
 ---
 
-<Base title={`${title} | ${site.name}`} description={description} type="article">
+<Base
+  title={`${title} | ${site.name}`}
+  description={description}
+  type="article"
+>
   <script
     is:inline
     type="application/ld+json"
     set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
   />
-  <div class="page">
-    <Header />
-    <main>
-      <article>
-        <PostDate date={date} draft={draft} />
-        <h1>{title}</h1>
-        <p class="byline">By {site.name}</p>
-        <div class="body"><Content /></div>
-      </article>
-      <a class="button" href="/blog/">All posts</a>
-    </main>
-  </div>
+  <main class="article">
+    <article>
+      <PostDate date={date} draft={draft} />
+      <h1>{title}</h1>
+      <p class="meta">By {site.name}</p>
+      <div class="body">
+        <Content />
+      </div>
+    </article>
+    <p class="back">
+      <a class="button" href="/blog/">
+        All posts
+      </a>
+    </p>
+  </main>
 </Base>
 
 <style>
-  .page {
-    padding: clamp(1.25rem, 3.5vw, 3rem);
-  }
-  main {
-    max-width: 44rem;
-    margin: clamp(3rem, 8vw, 6rem) auto 0;
-    overflow-wrap: break-word;
-  }
-  h1 {
-    margin-top: 1rem;
-    font-size: clamp(2.25rem, 6vw, 4rem);
-    line-height: 1.05;
-  }
-  .byline {
-    margin-top: 1.25rem;
-    font-weight: 700;
-  }
-  .button {
+  .back {
     margin-top: 3.5rem;
-  }
-
-  /* The post body comes from Markdown, so its elements need :global. */
-  .body {
-    margin-top: 2.5rem;
-    font-size: 1.1875rem;
-    line-height: 1.6;
-  }
-  .body > :global(* + *) {
-    margin-top: 1.25em;
-  }
-  .body :global(:is(h2, h3, h4)) {
-    margin-top: 2em;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .body :global(h2) {
-    font-size: 1.75rem;
-  }
-  .body :global(h3) {
-    font-size: 1.375rem;
-  }
-  .body :global(a) {
-    color: inherit;
-    text-decoration-color: var(--leash);
-    text-decoration-thickness: 0.15em;
-    text-underline-offset: 0.2em;
-  }
-  .body :global(:is(ul, ol)) {
-    padding-left: 1.5em;
-  }
-  .body :global(li + li) {
-    margin-top: 0.4em;
-  }
-  .body :global(blockquote) {
-    padding-left: 1.25em;
-    border-left: 6px solid var(--leash);
-  }
-  .body :global(img) {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    border-radius: 0.75rem;
-  }
-  .body :global(code) {
-    font-size: 0.875em;
-  }
-  /* Wrap long lines so nothing is cut off on phones. */
-  .body :global(pre) {
-    white-space: pre-wrap;
-    padding: 1.25rem;
-    border-radius: 0.75rem;
-  }
-  .body :global(table) {
-    display: block;
-    overflow-x: auto;
-    border-collapse: collapse;
-  }
-  .body :global(:is(th, td)) {
-    padding: 0.5em 1em 0.5em 0;
-    border-bottom: 2px solid var(--ink);
-    text-align: left;
-  }
-  .body :global(hr) {
-    border: 0;
-    border-top: 3px solid var(--ink);
   }
 </style>

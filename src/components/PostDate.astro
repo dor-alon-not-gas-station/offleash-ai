@@ -12,18 +12,7 @@ const label = date.toLocaleDateString("en-US", {
 });
 ---
 
-<p>
+<p class="meta">
   <time datetime={date.toISOString().slice(0, 10)}>{label}</time>
-  {draft && <strong>Draft</strong>}
+  {draft && <strong>· Draft</strong>}
 </p>
-
-<style>
-  strong {
-    margin-left: 0.5rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 0.4rem;
-    background: var(--ink);
-    color: var(--ball);
-    font-size: 0.875em;
-  }
-</style>

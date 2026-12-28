@@ -9,15 +9,17 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "images": "node tools/render-images.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^6.0.0",
-    "@fontsource/dela-gothic-one": "^6.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "playwright-core": "^1.50.0",
+    "sharp": "^0.34.0",
     "typescript": "^6.0.3"
   }
 }
