@@ -1,0 +1,52 @@
+---
+// A leash that runs in from the top edge, loops once, and ends in an open clip.
+const rope =
+  "M 610 -40 C 640 130 420 150 330 250 C 220 372 330 500 450 440 C 570 380 500 230 370 290 C 200 368 250 560 400 610";
+---
+
+<svg class="leash" viewBox="0 0 700 860" fill="none" aria-hidden="true">
+  <path class="rope" d={rope} pathLength="1"></path>
+  <g class="clip" transform="translate(400 610) rotate(-24)">
+    <rect x="-20" y="-12" width="40" height="52" rx="10" fill="var(--ink)"></rect>
+    <circle cx="0" cy="58" r="17" stroke="var(--ink)" stroke-width="11"></circle>
+    <path
+      d="M 0 76 V 106 C -46 116 -52 186 0 190 C 34 190 42 164 36 146"
+      stroke="var(--ink)"
+      stroke-width="15"
+      stroke-linecap="round"></path>
+    <path
+      d="M 10 106 L 58 122"
+      stroke="var(--ink)"
+      stroke-width="11"
+      stroke-linecap="round"></path>
+  </g>
+</svg>
+
+<style>
+  .rope {
+    stroke: var(--leash);
+    stroke-width: 26;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: run-out 1.3s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+  .clip {
+    animation: appear 0.2s 1.15s backwards;
+  }
+  @keyframes run-out {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rope,
+    .clip {
+      animation: none;
+    }
+  }
+</style>
