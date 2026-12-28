@@ -17,6 +17,7 @@ npm run preview  # serve the build
 - `src/content/blog/` - blog posts, one Markdown file each
 - `src/pages/` - one file per URL
 - `src/layouts/Base.astro` - document head and meta tags
+- `astro.config.ts` - production URL, also written in `public/robots.txt`
 - `src/styles/global.css` - colors, fonts, shared styles
 
 ## Add a blog post
@@ -26,9 +27,9 @@ address: `my-post.md` is served at `/blog/my-post/`. Fill in the `title`,
 `description` and `date` at the top.
 
 Posts with `draft: true` show up in `npm run dev` but are left out of the
-build. Delete that line to publish.
+build. Delete that line to publish. Published posts are added to
+`/sitemap.xml` automatically.
 
 ## Before launch
 
 - Replace the placeholder copy in `src/site.ts` and add a `cta`
-- Set `site` in `astro.config.ts` to the production URL

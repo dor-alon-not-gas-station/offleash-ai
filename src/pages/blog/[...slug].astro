@@ -14,15 +14,36 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { title, description, date, draft } = post.data;
 const { Content } = await render(post);
+const author = {
+  "@type": "Organization",
+  name: site.name,
+  url: Astro.site?.href,
+};
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: date.toISOString().slice(0, 10),
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  author,
+  publisher: author,
+};
 ---
 
 <Base title={`${title} | ${site.name}`} description={description} type="article">
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
+  />
   <div class="page">
     <Header />
     <main>
       <article>
         <PostDate date={date} draft={draft} />
         <h1>{title}</h1>
+        <p class="byline">By {site.name}</p>
         <div class="body"><Content /></div>
       </article>
       <a class="button" href="/blog/">All posts</a>
@@ -43,6 +64,10 @@ const { Content } = await render(post);
     margin-top: 1rem;
     font-size: clamp(2.25rem, 6vw, 4rem);
     line-height: 1.05;
+  }
+  .byline {
+    margin-top: 1.25rem;
+    font-weight: 700;
   }
   .button {
     margin-top: 3.5rem;
@@ -93,7 +118,9 @@ const { Content } = await render(post);
   .body :global(code) {
     font-size: 0.875em;
   }
+  /* Wrap long lines so nothing is cut off on phones. */
   .body :global(pre) {
+    white-space: pre-wrap;
     padding: 1.25rem;
     border-radius: 0.75rem;
   }

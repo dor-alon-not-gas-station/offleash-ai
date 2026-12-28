@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
 
-// Set `site` to the production URL once there is a domain. Canonical and
-// og:url tags are left out until then.
-export default defineConfig({});
+// `site` is used for canonical and og:url tags, structured data and the sitemap.
+export default defineConfig({ site: "https://www.tryoffleash.app" });
