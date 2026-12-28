@@ -1,4 +1,5 @@
 ---
+import Header from "../components/Header.astro";
 import Leash from "../components/Leash.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../site";
@@ -7,7 +8,7 @@ import { site } from "../site";
 <Base>
   <div class="page">
     <div class="art"><Leash /></div>
-    <header>{site.name}</header>
+    <Header />
     <main>
       <h1>{site.headline.map((line) => <span>{line} </span>)}</h1>
       <p>{site.intro}</p>
@@ -39,13 +40,8 @@ import { site } from "../site";
     width: 100%;
     height: 100%;
   }
-  header,
   main {
     position: relative;
-  }
-  header {
-    font-weight: 700;
-    font-size: 1.125rem;
   }
   h1 {
     font-size: clamp(3.75rem, min(12.5vw, 21vh), 13rem);
