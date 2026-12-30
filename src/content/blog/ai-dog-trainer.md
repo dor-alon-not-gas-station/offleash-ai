@@ -10,18 +10,19 @@ We make OffLeash AI, an AI coaching app for dog owners, so we have a stake in th
 
 ## What counts as an AI dog trainer?
 
-The name covers four different things:
+The name covers five different things:
 
 | Type | What it does | What it knows about your dog |
 | --- | --- | --- |
 | General chatbot | Answers questions and drafts plans | Only what you type or upload |
 | Training app with an AI chat | Adds lessons, a plan and reminders | Your answers and the progress you log |
 | Camera or bark analysis | Guesses mood or meaning from video or sound | What the phone picks up |
+| Smart collar | Logs behavior, and sometimes buzzes or shocks | What its sensors record |
 | Treat machine | Cues the dog and pays out food by itself | What its camera sees |
 
 The last type is rare. One example is CompanionPro, a device [described in 2020](https://blog.tensorflow.org/2020/01/autonomous-dog-training-with-companion.html) that used lights, sounds and a treat dispenser to practice sit, down, stay and recall. Its users were shelters and dog businesses, not homes.
 
-We compare the phone apps in [what the AI in dog training apps does](/blog/ai-dog-training-app/), and look at bark analysis in [do dog translators work](/blog/do-dog-translators-work/).
+We compare the phone apps in [what the AI in dog training apps does](/blog/ai-dog-training-app/), and look at bark analysis in [do dog translators work](/blog/do-dog-translators-work/). Collars have [their own guide](/blog/ai-dog-collar/), because some of them punish the dog.
 
 ## Can AI train a dog?
 
@@ -48,7 +49,7 @@ Use the first row that fits.
 | You followed a plan for two weeks and nothing moved | Trainer, in person or on video | Someone needs to watch you and the dog |
 | Sit, stay, recall, leash manners, tricks | AI is a fine place to start | Low risk, and easy to check |
 
-The two-week limit is our rule of thumb, not a research finding. In the US, the [CCPDT directory](https://www.ccpdt.org/dog-owners/certified-dog-trainer-directory/) lists certified trainers by postal code.
+The two-week limit is our rule of thumb, not a research finding. In the US, the [CCPDT directory](https://www.ccpdt.org/dog-owners/certified-dog-trainer-directory/) lists certified trainers by postal code. If a label like "behaviorist" confuses you, see [who counts as one](/blog/ai-dog-behaviorist/).
 
 ## How do you check the advice?
 
@@ -66,6 +67,15 @@ Yes, in a basic form. General chatbots such as [ChatGPT have a free version](htt
 
 Whatever you use, small amounts of practice are enough. See [how often to train your dog](/blog/how-often-to-train-your-dog/) for the research and a four-week plan.
 
+## How much does an AI trainer cost?
+
+Often nothing, and usually $10 to $30 a month for an app. Chatbots have free versions, and [Woofz puts training apps](https://www.woofz.com/blog/dog-training-app-vs-private-trainer-real-cost-and-results-compared/) at $10 to $30 a month and private lessons at $75 to $200 an hour in the US in 2026. Woofz sells an app, so treat its ranges as a guide. Plans billed by the week [can cost more](/blog/ai-dog-training-app/). We work out the 12-week totals in [AI vs human dog trainer](/blog/ai-vs-human-dog-trainer/).
+
+## Where should you start?
+
+- **You have a new puppy.** Use our [plan for weeks 8 to 16](/blog/ai-puppy-training/). Meeting the world comes before tricks.
+- **You want to teach one skill.** Copy the [training plan template](/blog/dog-training-plan-template/) and ask an AI to fill in the steps.
+
 ## Who is OffLeash AI for?
 
-It is being built for owners who want to ask questions and get a training plan or advice from an AI. It does not watch your dog. If your dog has bitten someone, is very fearful or may be in pain, it is not for you. Start with your vet.
+It is being built for owners who want a plan made for their dog, short daily sessions and changes based on how each one went. It uses rewards only. We haven't set a price yet. It does not watch your dog. If your dog has bitten someone, is very fearful or may be in pain, it is not for you. Start with your vet.
