@@ -21,6 +21,11 @@ npm run preview  # serve the build
 - `src/site.ts` - site name, titles and descriptions
 - `src/styles/pages.css` - blog, legal and 404 styles
 - `public/assets/` - homepage styles, fonts and `site.js`
+- `src/components/PromptBuilder.astro`, `public/assets/prompt-builder.js` - the
+  free prompt builder on the homepage
+- `src/content/search-terms.json` - searches we want to rank for;
+  `.github/workflows/check-rank.yml` checks them daily (needs a `SERPAPI_KEY`
+  repository secret from serpapi.com)
 - `tools/` - draws Scout and the app screens; `npm run images` redraws them (needs Chrome)
 - `astro.config.ts` - production URL, also written in `public/robots.txt`
 
@@ -34,11 +39,12 @@ git). **Production has no `/api/waitlist` yet, so signups there show an error.**
 
 Copy `src/content/blog/example-post.md`. The new file's name becomes the
 address: `my-post.md` is served at `/blog/my-post/`. Fill in the `title`,
-`description` and `date` at the top.
+`description` and `date` at the top. Set `updated` when you revise a post.
 
 Posts with `draft: true` show up in `npm run dev` but are left out of the
 build. Delete that line to publish. Published posts are added to
-`/sitemap.xml` automatically.
+`/sitemap.xml` automatically. After a deploy, run `npm run indexnow` to tell
+Bing about the changes.
 
 ## Before launch
 

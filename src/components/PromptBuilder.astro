@@ -1,0 +1,259 @@
+---
+/**
+ * A free tool: turns facts about a dog into a training prompt for any chatbot.
+ * It runs in the browser and sends nothing to us. Wording is in
+ * `public/assets/prompt-builder.js`; the prompt below is what shows without it.
+ */
+const goals = [
+  ["recall", "Won’t come when called"],
+  ["leash", "Pulls on the leash"],
+  ["jumping", "Jumps on people"],
+  ["barking", "Barks at the door"],
+  ["puppy", "New puppy, starting out"],
+  ["stay", "Won’t stay"],
+  ["aggression", "Growls, snaps or bites"],
+  ["fear", "Panics or is very scared"],
+];
+---
+
+<section id="try" class="try" aria-labelledby="try-heading">
+  <div class="intro">
+    <h2 id="try-heading">Try an AI dog trainer today. Free.</h2>
+    <p>
+      Our app isn’t out yet, but your dog is pulling now. Fill this in and we’ll
+      write a prompt that gets ChatGPT, Claude or any other chatbot to plan like
+      a careful trainer: rewards only, one week at a time.
+    </p>
+    <p>
+      No sign-up. What you type stays in your browser until you open a chatbot
+      with it.
+    </p>
+    <p>
+      New to this? Read <a href="/blog/ai-dog-trainer/">
+        what an AI dog trainer can and can’t do</a
+      >.
+    </p>
+  </div>
+
+  <div class="card">
+    <form data-prompt-form>
+      <label>
+        What’s going on?
+        <select name="goal">
+          {goals.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+      </label>
+      <label>
+        Your dog
+        <input
+          name="dog"
+          maxlength="120"
+          placeholder="2-year-old beagle mix, home for 6 months"
+        />
+      </label>
+      <label>
+        What happens right before?
+        <input
+          name="before"
+          maxlength="200"
+          placeholder="She sees another dog across the park"
+        />
+      </label>
+      <label>
+        What have you tried?
+        <input
+          name="tried"
+          maxlength="200"
+          placeholder="Calling louder, for two weeks"
+        />
+      </label>
+      <label>
+        Time a day
+        <select name="minutes">
+          <option value="5">5 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="15">15 minutes</option>
+        </select>
+      </label>
+    </form>
+
+    <div data-prompt-result>
+      <p class="label" id="prompt-label">Your prompt</p>
+      <pre
+        data-prompt
+        tabindex="0"
+        role="region"
+        aria-labelledby="prompt-label">Help me plan training for my dog.
+
+Dog: [age, breed or mix, how long I’ve had them]
+Goal: [one behavior you want]
+What happens right before: [ ]
+What I’ve tried: [ ]
+
+Use rewards only. Ask me up to five questions first, then give me one week of short sessions.</pre>
+      <div class="actions">
+        <button type="button" data-prompt-copy>Copy prompt</button>
+        <a data-prompt-open="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a>
+        <a data-prompt-open="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a>
+      </div>
+      <p class="note" role="status" data-prompt-status>
+        AI can be wrong and can’t see your dog. Stop if your dog seems scared or
+        in pain.
+      </p>
+    </div>
+
+    <div class="vet" role="status" data-prompt-vet></div>
+  </div>
+  <script is:inline src="/assets/prompt-builder.js" defer></script>
+</section>
+
+<style>
+  .try {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 6rem 1rem 0;
+    scroll-margin-top: 2rem;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: #5f5f58;
+  }
+  h2 {
+    color: #0b0b0c;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .intro a {
+    color: #3a5400;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: 28px;
+    background: #fff;
+  }
+  form {
+    display: grid;
+    gap: 1rem;
+  }
+  label,
+  .label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  input,
+  select {
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid #8a8a82;
+    border-radius: 14px;
+    background: #fff;
+    color: #111113;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  input::placeholder {
+    color: #6b6b64;
+  }
+  :is(input, select, pre, button, .actions a):focus-visible {
+    outline: 3px solid #4a6b00;
+    outline-offset: 2px;
+  }
+  pre {
+    max-height: 300px;
+    margin-top: 0.4rem;
+    padding: 1.1rem;
+    overflow-y: auto;
+    border-radius: 18px;
+    background: #111113;
+    color: #f4f4f5;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .actions :is(a, button) {
+    padding: 0.8rem 1.1rem;
+    border-radius: 14px;
+    background: #ecece6;
+    color: #111113;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .actions button {
+    background: #d4ff3a;
+  }
+  .actions :is(a, button):hover {
+    opacity: 0.85;
+  }
+  .note {
+    margin-top: 0.9rem;
+    color: #5f5f58;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .vet:not(:empty) {
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: #d4ff3a;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  [hidden] {
+    display: none;
+  }
+
+  @media (width >= 640px) {
+    .try {
+      padding-inline: 2rem;
+    }
+    h2 {
+      font-size: 3.5rem;
+    }
+    .card {
+      padding: 1.75rem;
+    }
+  }
+  @media (width >= 1024px) {
+    .try {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
+      padding: 110px 3rem 0;
+    }
+  }
+  @media (width >= 1280px) {
+    .try {
+      padding-inline: 5rem;
+    }
+  }
+  @media (width >= 1400px) {
+    .try {
+      padding-inline: 120px;
+    }
+  }
+</style>

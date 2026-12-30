@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, description, date, draft } = post.data;
+const { title, description, date, updated = date, draft } = post.data;
 const { Content } = await render(post);
 const author = {
   "@type": "Organization",
@@ -23,7 +23,9 @@ const structuredData = {
   "@type": "BlogPosting",
   headline: title,
   description,
+  image: new URL("/og.png", Astro.site).href,
   datePublished: date.toISOString().slice(0, 10),
+  dateModified: updated.toISOString().slice(0, 10),
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
   author,
   publisher: author,

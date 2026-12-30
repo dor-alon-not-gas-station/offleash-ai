@@ -1,7 +1,7 @@
 .waitlist { width: 100%; max-width: 480px; scroll-margin-top: 260px; }
 .wl-row { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: #fff; box-shadow: 0 12px 30px rgba(17, 17, 19, 0.12); }
 .wl-row:focus-within { outline: 3px solid #111113; outline-offset: 2px; }
-.wl-row input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 0; background: none; color: #111113; font: inherit; font-size: 17px; outline: none; }
+.wl-row input { flex: 1; width: 100%; min-width: 0; height: 50px; padding: 0 14px; border: 0; background: none; color: #111113; font: inherit; font-size: 17px; outline: none; }
 .wl-row input::placeholder { color: #6b6b64; }
 .wl-row button { height: 50px; padding: 0 22px; border: 0; border-radius: 15px; background: #111113; color: #f4f4f2; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: opacity 0.15s; }
 .wl-row button:hover, .wl-row button:disabled { opacity: 0.85; }
