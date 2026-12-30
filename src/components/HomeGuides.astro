@@ -1,0 +1,116 @@
+---
+import { getPosts } from "../blog";
+
+/** Blog posts linked from the homepage, by file name. */
+const groups = [
+  {
+    heading: "Train your dog",
+    ids: [
+      "recall-training-plan",
+      "loose-leash-walking-plan",
+      "stop-dog-barking-at-doorbell",
+      "puppy-potty-training-schedule",
+    ],
+  },
+  {
+    heading: "Train with AI",
+    ids: [
+      "ai-dog-trainer",
+      "chatgpt-dog-training",
+      "ai-puppy-training",
+      "dog-training-plan-template",
+    ],
+  },
+  {
+    heading: "Compare your options",
+    ids: [
+      "ai-dog-training-app",
+      "free-dog-training-apps",
+      "woofz-vs-dogo",
+      "ai-vs-human-dog-trainer",
+    ],
+  },
+];
+
+const titles = new Map(
+  (await getPosts()).map(({ id, data }) => [id, data.title]),
+);
+
+function getTitle(id: string) {
+  const title = titles.get(id);
+  if (!title) throw new Error(`Homepage links to a missing post: ${id}`);
+  return title;
+}
+---
+
+<section
+  class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] pt-24 lg:pt-[110px]"
+  aria-labelledby="guides-heading"
+>
+  <h2
+    id="guides-heading"
+    class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]"
+  >
+    Start training today.
+  </h2>
+  <div class="groups">
+    {
+      groups.map(({ heading, ids }) => (
+        <div class="group">
+          <h3>{heading}</h3>
+          <ul>
+            {ids.map((id) => (
+              <li>
+                <a href={`/blog/${id}/`}>{getTitle(id)}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="all"><a href="/blog/">See all guides</a></p>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .group {
+    padding: 1.75rem;
+    border-radius: 28px;
+    background: #fff;
+  }
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li + li {
+    border-top: 1px solid #e4e4e0;
+  }
+  li a {
+    display: block;
+    padding: 0.85rem 0;
+    line-height: 1.4;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+  .all {
+    margin: 1.5rem 0 0;
+    font-weight: 600;
+  }
+  .all a {
+    text-decoration: underline;
+  }
+</style>

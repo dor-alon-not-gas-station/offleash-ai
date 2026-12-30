@@ -23,6 +23,7 @@ npm run preview  # serve the build
 - `public/assets/` - homepage styles, fonts and `site.js`
 - `src/components/PromptBuilder.astro`, `public/assets/prompt-builder.js` - the
   free prompt builder on the homepage
+- `src/components/HomeGuides.astro` - the posts linked from the homepage
 - `src/content/search-terms.json` - searches we want to rank for;
   `.github/workflows/check-rank.yml` checks them daily (needs a `SERPAPI_KEY`
   repository secret from serpapi.com)
