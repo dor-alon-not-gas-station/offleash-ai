@@ -2,6 +2,7 @@
 title: "Dog training plan template, with an example"
 description: A free plan you can copy into any notes app, a filled-in recall example, and the 8 out of 10 rule that tells you when to make it harder.
 date: 2026-12-30
+updated: 2026-12-31
 ---
 
 A good dog training plan template fits on one page: one goal you could film, a list of small steps, a rule for moving up, and a log. Copy the one below into your notes app. Work on one step at a time, count how many of 10 tries succeed, and move on at 8. No app or sign-up is needed.
@@ -58,7 +59,7 @@ This recall plan is for a made-up dog, a healthy two-year-old who comes at home 
 | 6 | Quiet park, long leash | 10 feet | Whatever is there | Place, so distance drops |
 | 7 | Quiet park, long leash | 30 feet | Whatever is there | Distance |
 
-Look at step 6. The park is much harder than the yard, so the distance goes down. Skipping that trade is an easy way to end up with a dog who "knows it at home".
+Look at step 6. The park is much harder than the yard, so the distance goes down. Skipping that trade is an easy way to end up with a dog who "knows it at home". For games and a week-by-week version, see our [recall training plan](/blog/recall-training-plan/).
 
 ## How long will the plan take?
 

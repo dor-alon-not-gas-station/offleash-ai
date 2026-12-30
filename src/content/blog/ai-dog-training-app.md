@@ -2,6 +2,7 @@
 title: "AI dog training apps: what the AI really does"
 description: We read the US App Store listings of seven dog training apps to see what the AI does, whether a person can help, and what a year costs.
 date: 2026-12-28
+updated: 2026-12-31
 ---
 
 In most cases, the AI in an AI dog training app is a chat assistant that answers questions next to a library of video lessons. Of the seven apps we checked, Woofz, Zigzag, PawChamp and Traini advertise AI help today. Dogo and Puppr offer human trainers instead. Choose by who answers when you get stuck, then by the yearly price.
@@ -53,11 +54,13 @@ Others bill by the month or year. Zigzag lists monthly plans at $8.99 to $9.99 a
 - **You have many small questions at odd hours.** This is where an AI chat helps most.
 - **Your dog growls, bites or panics.** Skip the app store and call your vet. Our guide to [what an AI dog trainer can and can't do](/blog/ai-dog-trainer/) has a table for deciding who to ask.
 
+We also compare some of them side by side: [Woofz vs Dogo](/blog/woofz-vs-dogo/), [Dogo vs Puppr](/blog/dogo-vs-puppr/) and [Woofz vs Zigzag](/blog/woofz-vs-zigzag/).
+
 Be careful with camera and bark features. The evidence behind them is thin, as we explain in [do dog translators work](/blog/do-dog-translators-work/).
 
 ## Do you need a dog training app with AI at all?
 
-Not always. If you already know what to practice, a free video course and a timer may do. If you want to try AI first, use a free chatbot with our [ChatGPT template](/blog/chatgpt-dog-training/) for two weeks. Pay for an app if you want lessons, reminders and progress in one place.
+Not always. If you already know what to practice, a free video course and a timer may do. See [what free dog training apps include](/blog/free-dog-training-apps/). If you want to try AI first, use a free chatbot with our [ChatGPT template](/blog/chatgpt-dog-training/) for two weeks. Pay for an app if you want lessons, reminders and progress in one place.
 
 ## Where does OffLeash AI fit?
 

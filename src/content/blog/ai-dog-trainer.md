@@ -2,7 +2,7 @@
 title: "AI dog trainer: what it can and can’t do"
 description: An AI dog trainer can explain, plan and adjust practice. It can’t feel the leash or rule out pain. Use this table to decide who to ask first.
 date: 2026-12-28
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 An AI dog trainer is software that answers training questions and builds practice plans, while you do the training. It works best for everyday skills such as sit, recall and walking on a loose leash. It is the wrong first stop for growling, biting, strong fear or a sudden change in behavior. Those need a vet or a qualified professional.
@@ -75,7 +75,7 @@ Often nothing, and usually $10 to $30 a month for an app. Chatbots have free ver
 ## Where should you start?
 
 - **You have a new puppy.** Use our [plan for weeks 8 to 16](/blog/ai-puppy-training/). Meeting the world comes before tricks.
-- **You want to teach one skill.** Copy the [training plan template](/blog/dog-training-plan-template/) and ask an AI to fill in the steps.
+- **You want to teach one skill.** Copy the [training plan template](/blog/dog-training-plan-template/) and ask an AI to fill in the steps. We also have ready-made plans for [recall](/blog/recall-training-plan/), [loose leash walking](/blog/loose-leash-walking-plan/) and [doorbell barking](/blog/stop-dog-barking-at-doorbell/).
 
 ## Who is OffLeash AI for?
 

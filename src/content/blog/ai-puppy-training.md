@@ -2,6 +2,7 @@
 title: "AI puppy training: a plan for weeks 8 to 16"
 description: Let AI build the timetable, and do the socializing yourself. A week-by-week puppy plan, a sample day and a prompt you can copy.
 date: 2026-12-30
+updated: 2026-12-31
 ---
 
 AI puppy training works best for timetables: potty breaks, naps, meals and one-minute lessons that fit your day. It can't do the most urgent job, which is helping your puppy meet the world calmly while it is still young. So let the AI plan, and spend the time it saves you on safe outings and a puppy class.
@@ -58,7 +59,7 @@ This is a made-up morning for a 10-week-old puppy.
 
 The potty gaps come from two sources. The [AKC](https://www.akc.org/expert-advice/training/how-to-potty-train-a-puppy/) says very young puppies may need to go out every one to two hours while awake. The [Merck Veterinary Manual](https://www.merckvetmanual.com/dog-owners/behavior-of-dogs/behavior-problems-in-dogs) advises going out 15 to 30 minutes after eating, and right after play and waking.
 
-A common guide is one hour of holding for each month of age. A two-month-old puppy may manage two hours, so an AI plan that leaves it alone for four is wrong.
+A common guide is one hour of holding for each month of age. A two-month-old puppy may manage two hours, so an AI plan that leaves it alone for four is wrong. Our [potty training schedule](/blog/puppy-potty-training-schedule/) covers 2 to 6 months and workdays.
 
 ## What prompt can you use as an AI puppy trainer?
 
