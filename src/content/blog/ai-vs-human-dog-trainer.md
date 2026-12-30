@@ -2,6 +2,7 @@
 title: "AI vs human dog trainer: costs and limits"
 description: AI is cheaper and always there. A human trainer can see your dog and your timing. Compare 12-week costs and see how to get more from one paid lesson.
 date: 2026-12-30
+updated: 2026-12-31
 ---
 
 In the AI vs human dog trainer choice, AI wins on price and availability, and a human wins on anything that needs eyes on your dog. Use AI to plan and track everyday skills. Pay a person when you are stuck, or when fear or aggression is involved. For many owners the best value is both: daily practice with an app or chatbot, plus one lesson to fix what it can't see.
@@ -19,7 +20,7 @@ We make OffLeash AI, an AI coaching app that hasn't launched, so we have a stake
 | Brings other dogs and people to practice around | No | Yes, in a group class |
 | Works with your vet on a hard case | No | Yes, if they are qualified |
 
-There is evidence that classes with a person help. In a [study of 142 dogs](https://pubmed.ncbi.nlm.nih.gov/23018794/), those that took a six-week class responded better to cues than dogs with no formal training. We searched PubMed on December 30, 2026 and found no trial that compared AI coaching with a human trainer. So nobody can say for sure which gets better results for everyday skills.
+There is evidence that classes with a person help. In a [study of 142 dogs](https://pubmed.ncbi.nlm.nih.gov/23018794/), those that took a six-week class responded better to cues than dogs with no formal training. We searched PubMed on December 30, 2026 and found no trial that compared AI coaching with a human trainer. So nobody can say for sure which gets better results for everyday skills. For recorded courses and live video lessons, see [online vs in-person dog training](/blog/online-vs-in-person-dog-training/).
 
 ## How much does each cost over 12 weeks?
 
