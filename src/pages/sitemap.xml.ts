@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pages: { path: string; date?: Date }[] = [
     { path: "/" },
     { path: "/blog/" },
-    ...posts.map(({ id, data }) => ({ path: `/blog/${id}/`, date: data.date })),
+    ...posts.map(({ id, data }) => ({ path: `/blog/${id}/`, date: data.updated ?? data.date })),
   ];
   const urls = pages.map(({ path, date }) => {
     const lastmod = date

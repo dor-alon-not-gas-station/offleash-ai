@@ -1,8 +1,36 @@
 ---
+import PromptBuilder from "../components/PromptBuilder.astro";
 import Base from "../layouts/Base.astro";
+import { site } from "../site";
+
+const home = Astro.site?.href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${home}#organization`,
+      name: site.name,
+      url: home,
+      logo: new URL("/images/scout/icon-512.png", Astro.site).href,
+    },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      url: home,
+      description: site.description,
+      publisher: { "@id": `${home}#organization` },
+    },
+  ],
+};
 ---
 
 <Base>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
+  />
   <main>
     <section class="rounded-b-[40px] bg-jl-accent pt-20 lg:pt-24">
       <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20 min-[1400px]:px-[120px] grid items-center gap-10 pb-10 pt-8 lg:min-h-[760px] lg:grid-cols-2 lg:pb-6 lg:pt-0">
@@ -15,8 +43,8 @@ import Base from "../layouts/Base.astro";
             </span>
           </h1>
           <p class="m-0 max-w-[500px] text-lg leading-[1.45] text-jl-onaccent/70 sm:text-[21px]">
-            Tell Scout what your dog is doing. Get a plan made for them, five
-            minutes at a time.
+            OffLeash AI is an AI dog trainer. Tell Scout what your dog is doing
+            and get a plan made for them, five minutes at a time.
           </p>
           <form
             class="waitlist"
@@ -50,7 +78,10 @@ import Base from "../layouts/Base.astro";
             <input type="hidden" name="source" value="hero" />
             <p id="status-hero" class="wl-status" role="status">
               Coming soon to iPhone and Android. We’ll email you when it’s
-              ready.
+              ready.{" "}
+              <a href="#try" class="font-semibold underline">
+                Can’t wait? Try our free prompt builder.
+              </a>
             </p>
           </form>
           <div class="flex items-center gap-5 text-[15px] text-jl-onaccent/70">
@@ -312,6 +343,8 @@ import Base from "../layouts/Base.astro";
         </figure>
       </div>
     </section>
+
+    <PromptBuilder />
 
     <section
       id="why"
@@ -2423,6 +2456,31 @@ import Base from "../layouts/Base.astro";
         </figure>
       </div>
       <div class="grid content-start gap-x-12 md:grid-cols-2">
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            What is an AI dog trainer?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Software that plans your dog’s training and adjusts it as you report
+            back. You still do the training.{" "}
+            <a href="/blog/ai-dog-trainer/" class="font-semibold underline">
+              See what it can and can’t do
+            </a>
+            .
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
+          <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
+            Can I try one for free?
+          </h3>
+          <p class="m-0 text-base leading-normal text-jl-muted">
+            Yes. Our{" "}
+            <a href="#try" class="font-semibold underline">
+              free prompt builder
+            </a>{" "}
+            works with any chatbot, today.
+          </p>
+        </div>
         <div class="flex flex-col gap-2 border-t border-jl-line py-[26px]">
           <h3 class="m-0 text-[19px] font-semibold tracking-[-0.01em]">
             Does it work for older dogs?

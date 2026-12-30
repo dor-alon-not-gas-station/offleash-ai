@@ -2,6 +2,7 @@
 title: "AI dog trainer: what it can and can’t do"
 description: An AI dog trainer can explain, plan and adjust practice. It can’t feel the leash or rule out pain. Use this table to decide who to ask first.
 date: 2026-12-28
+updated: 2026-12-30
 ---
 
 An AI dog trainer is software that answers training questions and builds practice plans, while you do the training. It works best for everyday skills such as sit, recall and walking on a loose leash. It is the wrong first stop for growling, biting, strong fear or a sudden change in behavior. Those need a vet or a qualified professional.
@@ -63,7 +64,7 @@ The method matters for the dog. In a [study of 92 pet dogs](https://pubmed.ncbi.
 
 ## Is there a free AI dog trainer?
 
-Yes, in a basic form. General chatbots such as [ChatGPT have a free version](https://chatgpt.com/pricing) that can draft a plan. You have to supply the details and keep track of progress yourself. Our [ChatGPT dog training template](/blog/chatgpt-dog-training/) covers both.
+Yes, in a basic form. General chatbots such as [ChatGPT have a free version](https://chatgpt.com/pricing) that can draft a plan. You have to supply the details and keep track of progress yourself. Our [free prompt builder](/#try) asks for the details and writes the prompt for you, and our [ChatGPT dog training template](/blog/chatgpt-dog-training/) shows how to log each session.
 
 Whatever you use, small amounts of practice are enough. See [how often to train your dog](/blog/how-often-to-train-your-dog/) for the research and a four-week plan.
 
@@ -78,4 +79,4 @@ Often nothing, and usually $10 to $30 a month for an app. Chatbots have free ver
 
 ## Who is OffLeash AI for?
 
-It is being built for owners who want a plan made for their dog, short daily sessions and changes based on how each one went. It uses rewards only. We haven't set a price yet. It does not watch your dog. If your dog has bitten someone, is very fearful or may be in pain, it is not for you. Start with your vet.
+[OffLeash AI](/) is an AI dog trainer app being built for owners who want a plan made for their dog, short daily sessions and changes based on how each one went. It uses rewards only. We haven't set a price yet. It does not watch your dog. If your dog has bitten someone, is very fearful or may be in pain, it is not for you. Start with your vet.

@@ -2,6 +2,7 @@
 title: "ChatGPT dog training: a prompt you can copy"
 description: ChatGPT can draft a dog training plan if you give it the right facts. Copy this prompt, log each session, and know when to stop and call a vet.
 date: 2026-12-28
+updated: 2026-12-30
 ---
 
 ChatGPT dog training works best as planning help: you describe your dog, it drafts short practice sessions, and you report back so it can adjust. It can't see your dog, and it can sound sure when it is wrong. A good prompt gives it the missing facts, limits it to reward-based methods, and tells it when to send you to a vet.
@@ -10,7 +11,7 @@ The prompt below does those three things. We wrote it around known weak spots in
 
 ## What should a ChatGPT dog training prompt include?
 
-Copy this and replace everything in brackets. It should work in other chatbots too.
+Copy this and replace everything in brackets. It should work in other chatbots too. If you would rather fill in a short form, our [free prompt builder](/#try) writes a similar prompt for you.
 
 ```text
 Help me plan training for my dog.
