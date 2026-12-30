@@ -1,5 +1,6 @@
 ---
 import PromptBuilder from "../components/PromptBuilder.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../site";
 
@@ -46,44 +47,13 @@ const structuredData = {
             OffLeash AI is an AI dog trainer. Tell Scout what your dog is doing
             and get a plan made for them, five minutes at a time.
           </p>
-          <form
-            class="waitlist"
-            action="/api/waitlist"
-            method="post"
-            data-waitlist
-          >
-            <label class="wl-hidden" for="email-hero">
-              Email address
-            </label>
-            <div class="wl-row">
-              <input
-                id="email-hero"
-                name="email"
-                type="email"
-                autocomplete="email"
-                placeholder="you@email.com"
-                maxlength="254"
-                required
-                aria-describedby="status-hero"
-              />
-              <button type="submit">Join the waitlist</button>
-            </div>
-            <input
-              class="wl-hidden"
-              name="website"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-            />
-            <input type="hidden" name="source" value="hero" />
-            <p id="status-hero" class="wl-status" role="status">
-              Coming soon to iPhone and Android. We’ll email you when it’s
-              ready.{" "}
-              <a href="#try" class="font-semibold underline">
-                Can’t wait? Try our free prompt builder.
-              </a>
-            </p>
-          </form>
+          <WaitlistForm source="hero">
+            Coming soon to iPhone and Android. We’ll email you when it’s
+            ready.{" "}
+            <a href="#try" class="font-semibold underline">
+              Can’t wait? Try our free prompt builder.
+            </a>
+          </WaitlistForm>
           <div class="flex items-center gap-5 text-[15px] text-jl-onaccent/70">
             <span class="flex items-center gap-1.5">
               <span class="font-mono font-semibold text-jl-text">5 min</span>
@@ -2393,15 +2363,6 @@ const structuredData = {
         <h2 class="m-0 text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]">
           Questions, answered.
         </h2>
-        <p class="m-0 text-[17px] leading-normal text-jl-muted">
-          Something else?{" "}
-          <a
-            href="mailto:hello@offleash.example"
-            class="font-semibold text-jl-ink underline"
-          >
-            Contact us
-          </a>
-        </p>
         <figure class="m-0 mt-6 flex flex-col gap-3 rounded-[28px] bg-jl-s1 p-5">
           <div class="grid grid-cols-3 gap-2">
             <div class="flex flex-col items-center gap-1">

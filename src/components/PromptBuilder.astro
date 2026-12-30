@@ -1,4 +1,6 @@
 ---
+import WaitlistForm from "./WaitlistForm.astro";
+
 /**
  * A free tool: turns facts about a dog into a training prompt for any chatbot.
  * It runs in the browser and sends nothing to us. Wording is in
@@ -103,6 +105,14 @@ Use rewards only. Ask me up to five questions first, then give me one week of sh
     </div>
 
     <div class="vet" role="status" data-prompt-vet></div>
+
+    <div class="join">
+      <h3>Tired of copy and paste?</h3>
+      <p>
+        OffLeash AI will keep the plan, time the sessions and adjust as you go.
+      </p>
+      <WaitlistForm source="builder" />
+    </div>
   </div>
   <script is:inline src="/assets/prompt-builder.js" defer></script>
 </section>
@@ -223,6 +233,19 @@ Use rewards only. Ask me up to five questions first, then give me one week of sh
     background: #d4ff3a;
     font-size: 1.0625rem;
     line-height: 1.5;
+  }
+  .join {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    border-radius: 20px;
+    background: #eeffb8;
+    line-height: 1.45;
+  }
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   [hidden] {
     display: none;

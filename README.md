@@ -31,9 +31,13 @@ npm run preview  # serve the build
 
 ## Waitlist
 
-Both forms post `email`, `source` and a hidden bot trap, `website`, to
-`/api/waitlist`. `npm run dev` saves signups to `data/waitlist.csv` (ignored by
-git). **Production has no `/api/waitlist` yet, so signups there show an error.**
+Every form (`src/components/WaitlistForm.astro`) posts `email`, `source` and a
+hidden bot trap, `website`, to `/api/waitlist`.
+
+- **Production:** `api/waitlist.ts`, a Vercel function, saves the signup in
+  PostHog as a `waitlist_joined` event on a person with that email. It needs
+  `PUBLIC_POSTHOG_PROJECT_TOKEN` in Vercel.
+- **`npm run dev`:** saves to `data/waitlist.csv` (ignored by git).
 
 ## Add a blog post
 
@@ -48,10 +52,9 @@ Bing about the changes.
 
 ## Before launch
 
-- Connect `/api/waitlist` to a real email list
-- Replace `hello@offleash.example` with a real address
-- Point the Instagram and TikTok icons at real pages
-- Fill in the draft privacy policy and terms, then remove their `noindex`
+- Have a lawyer review the privacy policy, add a way to request deletion, and
+  cover the app
+- Fill in the draft terms, then remove `noindex` from both pages
 - Check that every feature on the homepage matches the app
 - The homepage layout and `public/assets/css/site.css` come from justlog.app:
   get permission or restyle

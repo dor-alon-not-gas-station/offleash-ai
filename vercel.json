@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "offleash-ai.vercel.app" }],
+      "destination": "https://www.tryoffleash.app/:path*",
+      "permanent": true
+    }
+  ]
+}
