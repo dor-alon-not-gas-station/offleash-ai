@@ -33,7 +33,7 @@ async function join(req: IncomingMessage) {
   if (email.length > 254 || !emailPattern.test(email)) return 400;
   // Bots fill the hidden field; accept quietly and drop.
   if (form.get("website")) return 200;
-  const source = form.get("source") === "hero" ? "hero" : "footer";
+  const source = (form.get("source") ?? "").replace(/[^a-z-]/g, "").slice(0, 30);
   const saved = queue.then(() => save(email, source));
   queue = saved.catch(() => {});
   await saved;

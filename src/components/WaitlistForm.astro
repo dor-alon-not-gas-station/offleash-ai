@@ -1,0 +1,46 @@
+---
+/** The waitlist form. `public/assets/site.js` submits it. */
+interface Props {
+  /** Where the form is. Saved with the signup, and used for unique ids. */
+  source: "hero" | "footer" | "builder" | "blog";
+  id?: string;
+}
+
+const { source, id } = Astro.props;
+---
+
+<form
+  id={id}
+  class="waitlist"
+  action="/api/waitlist"
+  method="post"
+  data-waitlist
+>
+  <label class="wl-hidden" for={`email-${source}`}>Email address</label>
+  <div class="wl-row">
+    <input
+      id={`email-${source}`}
+      name="email"
+      type="email"
+      autocomplete="email"
+      placeholder="you@email.com"
+      maxlength="254"
+      required
+      aria-describedby={`status-${source}`}
+    />
+    <button type="submit">Join the waitlist</button>
+  </div>
+  <input
+    class="wl-hidden"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <input type="hidden" name="source" value={source} />
+  <p id={`status-${source}`} class="wl-status" role="status">
+    <slot>
+      Coming soon to iPhone and Android. We’ll email you when it’s ready.
+    </slot>
+  </p>
+</form>
