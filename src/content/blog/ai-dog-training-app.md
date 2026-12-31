@@ -54,7 +54,7 @@ Others bill by the month or year. Zigzag lists monthly plans at $8.99 to $9.99 a
 - **You have many small questions at odd hours.** This is where an AI chat helps most.
 - **Your dog growls, bites or panics.** Skip the app store and call your vet. Our guide to [what an AI dog trainer can and can't do](/blog/ai-dog-trainer/) has a table for deciding who to ask.
 
-We also compare some of them side by side: [Woofz vs Dogo](/blog/woofz-vs-dogo/), [Dogo vs Puppr](/blog/dogo-vs-puppr/) and [Woofz vs Zigzag](/blog/woofz-vs-zigzag/).
+We also compare some of them side by side: [Woofz vs Dogo](/blog/woofz-vs-dogo/), [PawChamp vs Woofz](/blog/pawchamp-vs-woofz/), [Dogo vs Puppr](/blog/dogo-vs-puppr/) and [Woofz vs Zigzag](/blog/woofz-vs-zigzag/).
 
 Be careful with camera and bark features. The evidence behind them is thin, as we explain in [do dog translators work](/blog/do-dog-translators-work/).
 

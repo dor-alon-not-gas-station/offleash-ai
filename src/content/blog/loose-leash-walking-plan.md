@@ -64,7 +64,7 @@ At five three-minute sessions a week, you'll do 20 sessions, or one hour, in fou
 
 ## When should you get help?
 
-- **Your dog lunges, barks or growls** at dogs or people. That may be fear, so see your vet and ask for a behavior professional.
+- **Your dog lunges, barks or growls** at dogs or people. That may be fear, so see your vet and ask for a behavior professional. Here is [what apps can and can't do for a reactive dog](/blog/reactive-dog-training-app/).
 - **The pulling is new,** or your dog limps, coughs or tires easily. See your vet.
 - **You could be pulled over.** Work with a trainer in person.
 - **You've done two weeks on one step.** Someone should watch you. [Online vs in-person training](/blog/online-vs-in-person-dog-training/) can help you choose.
