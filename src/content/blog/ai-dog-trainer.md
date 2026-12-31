@@ -21,9 +21,9 @@ The name covers five different things:
 | Smart collar | Logs behavior, and sometimes buzzes or shocks | What its sensors record |
 | Treat machine | Cues the dog and pays out food by itself | What its camera sees |
 
-The last type is rare. One example is CompanionPro, a device [described in 2020](https://blog.tensorflow.org/2020/01/autonomous-dog-training-with-companion.html) that used lights, sounds and a treat dispenser to practice sit, down, stay and recall. Its users were shelters and dog businesses, not homes.
+The last type is rare. One example is CompanionPro, a device [described in 2020](https://blog.tensorflow.org/2020/01/autonomous-dog-training-with-companion.html) that used lights, sounds and a treat dispenser to practice sit, down, stay and recall. Its users were shelters and dog businesses, not homes. We look at newer ones, and what their trial data shows, in [can a robot train your dog](/blog/robot-dog-trainer/).
 
-We compare the phone apps in [what the AI in dog training apps does](/blog/ai-dog-training-app/), and look at bark analysis in [do dog translators work](/blog/do-dog-translators-work/). Collars have [their own guide](/blog/ai-dog-collar/), because some of them punish the dog.
+We compare the phone apps in [what the AI in dog training apps does](/blog/ai-dog-training-app/), and look at bark analysis in [do dog translators work](/blog/do-dog-translators-work/). For apps that comment on your clips, see [AI video analysis](/blog/ai-dog-training-video-analysis/). Collars have [their own guide](/blog/ai-dog-collar/), because some of them punish the dog.
 
 ## Can AI train a dog?
 
@@ -75,7 +75,8 @@ Often nothing, and usually $10 to $30 a month for an app. Chatbots have free ver
 ## Where should you start?
 
 - **You have a new puppy.** Use our [plan for weeks 8 to 16](/blog/ai-puppy-training/). Meeting the world comes before tricks.
-- **You want to teach one skill.** Copy the [training plan template](/blog/dog-training-plan-template/) and ask an AI to fill in the steps. We also have ready-made plans for [recall](/blog/recall-training-plan/), [loose leash walking](/blog/loose-leash-walking-plan/) and [doorbell barking](/blog/stop-dog-barking-at-doorbell/).
+- **You want to teach one skill.** Copy the [training plan template](/blog/dog-training-plan-template/) and ask an AI to fill in the steps. We also have ready-made plans for [recall](/blog/recall-training-plan/), [loose leash walking](/blog/loose-leash-walking-plan/), [jumping on people](/blog/stop-dog-jumping-on-people/) and [doorbell barking](/blog/stop-dog-barking-at-doorbell/).
+- **Your dog barks and lunges on walks.** Read [what apps can and can't do for a reactive dog](/blog/reactive-dog-training-app/) first, and talk to your vet.
 
 ## Who is OffLeash AI for?
 
